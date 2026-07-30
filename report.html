@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>115年度天惠社青生活營 · 問卷分析報告</title>
+<style>
+:root{
+  color-scheme: light;
+  --surface-1:#fcfcfb; --plane:#f9f9f7;
+  --text-primary:#0b0b0b; --text-secondary:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,0.10);
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a;
+  --lk5:#184f95; --lk4:#3987e5; --lk3:#898781; --lkneg:#a12f2f;
+  --on-lk5:#ffffff; --on-lk4:#0b0b0b; --on-lk3:#0b0b0b; --on-lkneg:#ffffff;
+  --wi-accent:#eb6834; --wi-ink:#b34718; --wi-wash:rgba(235,104,52,0.06);
+  --good:#0ca30c; --warning:#fab219; --serious:#ec835a; --critical:#d03b3b;
+  --tt-bg:#0b0b0b; --tt-fg:#fcfcfb;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --surface-1:#1a1a19; --plane:#0d0d0d;
+    --text-primary:#ffffff; --text-secondary:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,0.10);
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+    --lk5:#86b6ef; --lk4:#3987e5; --lk3:#898781; --lkneg:#f3958d;
+    --on-lk5:#0b0b0b; --on-lk4:#0b0b0b; --on-lk3:#0b0b0b; --on-lkneg:#0b0b0b;
+        --wi-accent:#d95926; --wi-ink:#eb6834; --wi-wash:rgba(217,89,38,0.10);
+    --tt-bg:#fcfcfb; --tt-fg:#0b0b0b;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --surface-1:#1a1a19; --plane:#0d0d0d;
+  --text-primary:#ffffff; --text-secondary:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,0.10);
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70;
+  --lk5:#86b6ef; --lk4:#3987e5; --lk3:#898781; --lkneg:#f3958d;
+  --on-lk5:#0b0b0b; --on-lk4:#0b0b0b; --on-lk3:#0b0b0b; --on-lkneg:#0b0b0b;
+    --wi-accent:#d95926; --wi-ink:#eb6834; --wi-wash:rgba(217,89,38,0.10);
+  --tt-bg:#fcfcfb; --tt-fg:#0b0b0b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--plane); color:var(--text-primary);
+  font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 96px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.25;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--text-secondary);margin:0;font-size:14.5px}
+.themebtn{background:var(--surface-1);border:1px solid var(--border);color:var(--text-secondary);
+  border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.themebtn:hover{color:var(--text-primary)}
+
+section{margin:44px 0 0}
+h2{font-size:19px;margin:0 0 4px;letter-spacing:-.005em;display:flex;align-items:center;gap:9px}
+h2::before{content:"";width:3px;height:17px;background:var(--s1);border-radius:2px;flex:none}
+.lead{color:var(--text-secondary);font-size:14px;margin:0 0 18px;padding-left:12px}
+h3{font-size:15px;margin:26px 0 10px;color:var(--text-primary)}
+
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+.grid{display:grid;gap:14px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.kpi .label{font-size:12.5px;color:var(--text-secondary);margin:0 0 6px}
+.kpi .val{font-size:38px;line-height:1.05;font-weight:600;letter-spacing:-.02em;margin:0}
+.kpi .val small{font-size:15px;font-weight:400;color:var(--muted);letter-spacing:0}
+.kpi .note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.hero{grid-column:1/-1;display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.hero .big{font-size:62px;font-weight:600;line-height:1;letter-spacing:-.03em}
+.hero .big small{font-size:20px;color:var(--muted);font-weight:400}
+.hero p{margin:0;color:var(--text-secondary);font-size:14px;max-width:52ch}
+
+/* likert rows */
+.lk-row{display:grid;grid-template-columns:132px 76px 1fr;align-items:center;gap:12px;padding:5px 0}
+.lk-name{font-size:13.5px;text-align:right;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk-name .day{color:var(--muted);font-size:11.5px;display:block;line-height:1.2}
+.lk-bar{display:flex;height:22px;border-radius:4px;overflow:visible}
+.lk-seg{height:100%;position:relative;box-shadow:0 0 0 0 transparent;transition:opacity .12s}
+.lk-seg:first-child{border-radius:4px 0 0 4px}
+.lk-seg:last-child{border-radius:0 4px 4px 0}
+.lk-seg + .lk-seg{margin-left:2px}
+.lk-seg span{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;
+  font-variant-numeric:tabular-nums;pointer-events:none;font-weight:500}
+.lk-mean{font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--text-primary);text-align:right;white-space:nowrap}
+.lk-mean b{font-weight:600}
+.lk-mean i{font-style:normal;color:var(--muted);font-size:11.5px}
+.chart:hover .lk-seg{opacity:.42}
+.chart .lk-row:hover .lk-seg{opacity:1}
+
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 16px;padding-left:232px;font-size:12.5px;color:var(--text-secondary)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+@media(max-width:640px){.legend{padding-left:0}.lk-row{grid-template-columns:92px 66px 1fr;gap:8px}}
+
+/* simple bar list */
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:grid;grid-template-columns:minmax(96px,190px) 1fr;align-items:center;gap:12px}
+.bar-label{font-size:13.5px;text-align:right;color:var(--text-secondary);line-height:1.35}
+.bar-track{display:flex;align-items:center;gap:8px}
+.bar-fill{height:16px;border-radius:4px;background:var(--s1);min-width:2px}
+.bar-fill.alt{background:var(--s2)}
+.bar-val{font-size:12.5px;color:var(--text-secondary);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars:hover .bar-fill{opacity:.42}
+.bar-row:hover .bar-fill{opacity:1}
+
+/* table view */
+.toggle{display:inline-flex;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.toggle button{background:var(--surface-1);border:0;color:var(--text-secondary);font:inherit;font-size:12.5px;
+  padding:6px 13px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--s1);color:#fff}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:right;padding:7px 9px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;font-variant-numeric:normal}
+th{color:var(--text-secondary);font-weight:500;font-size:12px;white-space:nowrap}
+.hidden{display:none}
+
+/* quotes */
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip{background:var(--surface-1);border:1px solid var(--border);color:var(--text-secondary);
+  border-radius:999px;padding:5px 13px;font:inherit;font-size:12.5px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--s1);border-color:var(--s1);color:#fff}
+.quotes{columns:2;column-gap:14px}
+@media(max-width:760px){.quotes{columns:1}}
+.q{break-inside:avoid;background:var(--surface-1);border:1px solid var(--border);border-radius:12px;
+  padding:14px 16px;margin:0 0 14px;font-size:13.5px;line-height:1.6}
+.q .meta{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--muted);margin-bottom:7px;flex-wrap:wrap}
+.q .tag{border:1px solid var(--border);border-radius:999px;padding:1px 8px}
+.q .tag.unit{border-color:var(--s1);color:var(--s1)}
+.q p{margin:0 0 8px;white-space:pre-wrap}
+.q p:last-child{margin-bottom:0}
+.q .qlabel{font-size:11px;color:var(--muted);display:block;margin-bottom:2px}
+
+.writein{background:var(--wi-wash);border:1px solid var(--border);border-left:3px solid var(--wi-accent);
+  border-radius:10px;padding:13px 16px;margin-top:16px}
+.writein .wi-head{margin:0 0 9px;font-size:12.5px;color:var(--wi-ink);font-weight:600;
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.writein .wi-head .cnt{border:1px solid var(--wi-accent);color:var(--wi-ink);border-radius:999px;
+  padding:0 8px;font-size:11px;font-weight:500}
+.writein ul{margin:0;padding:0;list-style:none}
+.writein li{font-size:13.5px;color:var(--text-primary);padding:6px 0;border-top:1px solid var(--grid);line-height:1.6}
+.writein li:first-child{border-top:0;padding-top:0}
+.writein li:last-child{padding-bottom:0}
+.writein li b{color:var(--wi-ink);font-weight:600;display:block;font-size:12px;margin-bottom:1px}
+.writein .why{font-size:12.5px;color:var(--text-secondary);margin:10px 0 0;padding-top:9px;border-top:1px solid var(--grid)}
+
+/* findings */
+.finding{background:var(--surface-1);border:1px solid var(--border);border-left:3px solid var(--axis);
+  border-radius:10px;padding:15px 17px;margin-bottom:12px}
+.finding.pos{border-left-color:var(--good)}
+.finding.warn{border-left-color:var(--warning)}
+.finding.act{border-left-color:var(--critical)}
+.finding h4{margin:0 0 6px;font-size:14.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.finding .badge{font-size:11px;border-radius:999px;padding:1px 9px;border:1px solid var(--border);color:var(--text-secondary);font-weight:400}
+.finding p{margin:0;font-size:13.5px;color:var(--text-secondary)}
+.finding ul{margin:8px 0 0;padding-left:19px;font-size:13.5px;color:var(--text-secondary)}
+.finding li{margin:3px 0}
+.finding .src{font-size:12px;color:var(--muted);margin-top:8px;font-style:italic}
+
+.note{font-size:12.5px;color:var(--muted);margin-top:12px}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--grid);font-size:12.5px;color:var(--muted)}
+#tt{position:fixed;z-index:99;background:var(--tt-bg);color:var(--tt-fg);border-radius:8px;padding:8px 11px;
+  font-size:12.5px;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .1s;max-width:250px;
+  box-shadow:0 4px 16px rgba(0,0,0,.18)}
+#tt b{font-weight:600}
+#tt .r{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div id="tt" role="status" aria-live="polite"></div>
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <p class="eyebrow">問卷分析報告</p>
+    <h1>115年度天惠社青生活營<br>學員問卷調查分析</h1>
+    <p class="sub">活動期間 2026/7/24（五）–7/26（日） · 有效回覆 62 份 · 涵蓋孝德、忠德、仁德、愛德、義德五單位</p>
+  </div>
+  <button class="themebtn" id="themebtn" type="button">切換深色 / 淺色</button>
+</header>
+
+<section id="overview">
+  <h2>一、整體結論</h2>
+  <p class="lead">本次營隊整體評價高。13 項活動平均 4.33 分（滿分 5），服務與環境類 5 項平均 4.54 分。13 項活動中僅「早操」一項低於 4.0 分，其餘 12 項全數在 4.1 以上。</p>
+  <div class="grid kpis">
+    <div class="card kpi hero">
+      <div>
+        <div class="big" id="heroVal">4.33<small> / 5</small></div>
+      </div>
+      <p>13 項活動的整體平均滿意度。806 筆活動評分中，<b id="heroPos"></b> 給出「滿意」或「很滿意」，負評（1–2 分）僅 <b id="heroNeg"></b> 筆，占 <b id="heroNegPct"></b>。</p>
+    </div>
+    <div class="card kpi"><p class="label">有效回覆</p><p class="val">62<small> 份</small></p><p class="note">愛德 19、忠德 15、孝德 12、仁德 11、義德 5</p></div>
+    <div class="card kpi"><p class="label">服務與環境平均</p><p class="val">4.54<small> / 5</small></p><p class="note">餐點、住宿、盥洗、名牌、場佈 5 項</p></div>
+    <div class="card kpi"><p class="label">工作人員服務態度</p><p class="val">93.5<small>%</small></p><p class="note">58/62 選「大家像天使一樣！」</p></div>
+    <div class="card kpi"><p class="label">行前電話通知</p><p class="val">11.3<small>%</small></p><p class="note">7 人回報「根本沒接到」— 全報告最明顯的流程缺口</p></div>
+  </div>
+</section>
+
+<section id="acts">
+  <h2>二、活動評價（13 項）</h2>
+  <p class="lead">依平均分由高至低排序。長條由左至右為 很滿意(5) → 滿意(4) → 普通(3) → 不滿意(1–2 分合併)，段內數字為人數。</p>
+  <div class="toggle" role="group" aria-label="檢視方式">
+    <button type="button" data-view="chart" data-target="actsView" aria-pressed="true">圖表</button>
+    <button type="button" data-view="table" data-target="actsView" aria-pressed="false">表格</button>
+  </div>
+  <div class="card">
+    <div class="legend">
+      <span><i style="background:var(--lk5)"></i>很滿意（5）</span>
+      <span><i style="background:var(--lk4)"></i>滿意（4）</span>
+      <span><i style="background:var(--lk3)"></i>普通（3）</span>
+      <span><i style="background:var(--lkneg)"></i>不滿意（1–2）</span>
+    </div>
+    <div id="actsView"><div class="chart" id="actsChart"></div><div class="tableview hidden" id="actsTable"></div></div>
+  </div>
+  <div class="grid kpis" style="margin-top:14px">
+    <div class="card kpi"><p class="label">最受歡迎</p><p class="val" style="font-size:26px">BUFFET晚餐</p><p class="note">4.53 分 · 93.5% 滿意以上 · 零負評</p></div>
+    <div class="card kpi"><p class="label">最需檢討</p><p class="val" style="font-size:26px">早操</p><p class="note">3.90 分 · 21 人給普通、3 人負評 — 唯一低於 4 分</p></div>
+    <div class="card kpi"><p class="label">負評最集中</p><p class="val" style="font-size:26px">早操 / 黑白大廚</p><p class="note">各 3 筆 1–2 分，兩者皆有具體文字佐證</p></div>
+  </div>
+</section>
+
+<section id="svc">
+  <h2>三、服務與環境評價</h2>
+  <p class="lead">餐點、住宿、盥洗、名牌、場佈五項全數高於活動平均，是本次營隊最穩定的強項。</p>
+  <div class="toggle" role="group" aria-label="檢視方式">
+    <button type="button" data-view="chart" data-target="svcView" aria-pressed="true">圖表</button>
+    <button type="button" data-view="table" data-target="svcView" aria-pressed="false">表格</button>
+  </div>
+  <div class="card">
+    <div class="legend">
+      <span><i style="background:var(--lk5)"></i>很滿意（5）</span>
+      <span><i style="background:var(--lk4)"></i>滿意（4）</span>
+      <span><i style="background:var(--lk3)"></i>普通（3）</span>
+      <span><i style="background:var(--lkneg)"></i>不滿意（1–2）</span>
+    </div>
+    <div id="svcView"><div class="chart" id="svcChart"></div><div class="tableview hidden" id="svcTable"></div></div>
+  </div>
+</section>
+
+<section id="units">
+  <h2>四、各單位交叉分析</h2>
+  <p class="lead">以 13 項活動評分計算各單位的平均滿意度。差距不大（4.17–4.55），但孝德略低於整體平均。</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div class="card">
+      <h3 style="margin-top:0">回覆人數</h3>
+      <div class="bars" id="unitCount"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">活動平均滿意度（3.5–5.0）</h3>
+      <div class="bars" id="unitMean"></div>
+      <p class="note">橫軸自 3.5 起算以放大差異；整體平均 4.33。</p>
+    </div>
+  </div>
+</section>
+
+<section id="ops">
+  <h2>五、行政與服務流程</h2>
+  <p class="lead">服務態度獲得壓倒性肯定，但行前電話通知的觸達率是明確缺口。</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+    <div class="card"><h3 style="margin-top:0">行前電話通知</h3><div class="bars" id="phoneBars"></div></div>
+    <div class="card"><h3 style="margin-top:0">工作人員服務態度</h3><div class="bars" id="staffBars"></div></div>
+    <div class="card"><h3 style="margin-top:0">感言分享意願</h3><div class="bars" id="shareBars"></div>
+      <p class="note">28 人（45.2%）願意公開分享，其中 16 人願意上台。</p></div>
+  </div>
+</section>
+
+<section id="food">
+  <h2>六、餐飲回饋</h2>
+  <p class="lead">餐點滿意度 4.53 分、96.8% 滿意以上，是本次最高分項目之一。改進意見集中在「份量」與「天氣熱吃不下」，而非口味本身。</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+    <div class="card"><h3 style="margin-top:0">餐點感受（複選，62 人）</h3><div class="bars" id="foodBars"></div>
+      <div class="writein">
+        <p class="wi-head">✍️ 自填意見（未列在選項中）<span class="cnt">3 筆</span></p>
+        <ul>
+          <li>泡麵泡不開</li>
+          <li>第一天宵夜跟晚餐有點離太近，吃不下</li>
+          <li>「可還真的是做冰的，但是搬不上來太重」— 建議贊助冰淇淋</li>
+        </ul>
+        <p class="why">這 3 筆都是選項沒涵蓋的具體操作問題：熱水溫度、供餐間隔、冷鏈搬運，皆可直接列入下次的檢核項目。</p>
+      </div></div>
+    <div class="card"><h3 style="margin-top:0">下次希望增加的餐飲</h3><div id="foodWant"></div></div>
+  </div>
+</section>
+
+<section id="stay">
+  <h2>七、住宿與盥洗</h2>
+  <p class="lead">寢室 4.53 分、盥洗室 4.47 分，27 人明確表示沒有問題。可改進項目多為零星個案，但「噪音」與「蟲害」各有多人提及。</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+    <div class="card"><h3 style="margin-top:0">住宿／盥洗待改進（複選）</h3><div class="bars" id="dormBars"></div></div>
+    <div class="card" style="border-left:3px solid var(--wi-accent)">
+      <h3 style="margin-top:0;color:var(--wi-ink)">✍️ 自填反映事項（未列在選項中）<span style="font-size:11.5px;font-weight:400;border:1px solid var(--wi-accent);border-radius:999px;padding:0 8px;margin-left:6px">19 筆</span></h3>
+      <div id="dormOther"></div></div>
+  </div>
+</section>
+
+<section id="tag">
+  <h2>八、名牌與場佈</h2>
+  <p class="lead">兩項滿意度都很高（4.55 / 4.60），但 16 人反映「名牌都沒有用到」、6 人反映「太大攜帶不便」— 是典型的「做得好但沒被用到」問題。</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+    <div class="card"><h3 style="margin-top:0">名牌／場佈待改進（複選）</h3><div class="bars" id="tagBars"></div></div>
+    <div class="card" style="border-left:3px solid var(--wi-accent)">
+      <h3 style="margin-top:0;color:var(--wi-ink)">✍️ 自填意見（未列在選項中）<span style="font-size:11.5px;font-weight:400;border:1px solid var(--wi-accent);border-radius:999px;padding:0 8px;margin-left:6px">7 筆</span></h3>
+      <div id="tagOther"></div></div>
+  </div>
+</section>
+
+<section id="team">
+  <h2>九、服務隊招募意向</h2>
+  <p class="lead">51 人（82.3%）表達了加入服務隊的意願或方向，是本次營隊最具體的後續轉化成果。</p>
+  <div class="card"><div class="bars" id="teamBars"></div>
+  <div class="writein">
+    <p class="wi-head">✍️ 自填意見（未列在選項中）<span class="cnt">3 筆</span></p>
+    <ul>
+      <li>愛德活動組（原文：「抱歉 是愛德活動了…」）</li>
+      <li>東道組（主）</li>
+      <li>「歡迎大家一起來服務隊！」— 已在服務隊者的招募回應</li>
+    </ul>
+    <p class="why">已有既有隊員在問卷中主動招募，建議將這股熱度接到實際的邀約名單上。</p>
+  </div></div>
+</section>
+
+<section id="quotes">
+  <h2>十、質性回饋原文</h2>
+  <p class="lead">依填答者原文完整呈現，未做刪改。每張卡片為同一位填答者的所有文字回答。</p>
+  <div class="quotes" id="quoteList"></div>
+</section>
+
+<section id="findings">
+  <h2>十一、重點發現與改進建議</h2>
+  <p class="lead">依「證據強度 × 可行性」排序。每項均附原始資料佐證。</p>
+
+  <h3>✅ 做得好、建議保留</h3>
+  <div class="finding pos">
+    <h4>伙食與宵夜是最強招牌 <span class="badge">4.53 分 · 96.8% 滿意</span></h4>
+    <p>34 人勾選「實在太好吃了，無從挑剔」、30 人勾選「宵夜很棒」，BUFFET 晚餐同時是 13 項活動的第一名（4.53）。</p>
+    <p class="src">「餐都很好吃 活動都很棒…很珍惜自己一年一次當學員的機會」</p>
+  </div>
+  <div class="finding pos">
+    <h4>住宿與場佈超出預期 <span class="badge">4.53 / 4.60 分</span></h4>
+    <p>寢室與環境佈置皆為全報告最高分區間，27 人在改進欄直接寫「無」。</p>
+    <p class="src">「無，住宿真的太棒了」「希望每次都睡會館❤️❤️❤️」</p>
+  </div>
+  <div class="finding pos">
+    <h4>課程有實質收穫，不只是好玩 <span class="badge">戒定慧 4.31 · 八正道 4.31 · 情感煉金術 4.40</span></h4>
+    <p>感想欄中多人具體描述學到的東西，而非泛泛稱讚。</p>
+    <p class="src">「得到了如何解決情緒，還有一些誘惑迷茫被解答了」「得到了很多管理情緒的方法，而且認識了更多人，很感動」</p>
+  </div>
+
+  <h3>⚠️ 建議優先改進</h3>
+  <div class="finding act">
+    <h4>行前電話通知觸達率 <span class="badge">7 人未接到 · 11.3%</span></h4>
+    <p>每 9 人就有 1 人沒收到行前通知，是本報告中唯一達到兩位數比例的流程失誤。</p>
+    <ul>
+      <li>建立「電話 + 簡訊／LINE 雙軌」通知，未接通者於 24 小時內二次聯絡</li>
+      <li>製作聯絡回條清單，通知完成率需達 100% 才結案</li>
+    </ul>
+  </div>
+  <div class="finding act">
+    <h4>黑白大廚：配方問題與現場指責 <span class="badge">3 筆負評 · 2 筆具體文字</span></h4>
+    <p>有學員反映配方本身有誤，工作人員卻在旁公開指責，並出現以性別區分能力的言論。這屬於體驗安全問題，優先於分數本身。</p>
+    <ul>
+      <li>活動前完成配方實測，確認可在指定時間與器材下完成</li>
+      <li>工作人員行前教育：關卡出問題時先承擔、後引導，避免當眾歸咎學員</li>
+      <li>檢視帶動語言，避免「力氣不夠給男生」這類性別預設</li>
+    </ul>
+    <p class="src">「黑白大廚配方有問題，活動組幾個大人輪流下場指責…『是力氣不夠的問題你給男生捏』」「一邊拿有問題的配方還要被指責」</p>
+  </div>
+  <div class="finding act">
+    <h4>定向越野的動線安全 <span class="badge">安全事項</span></h4>
+    <p>路線需穿越正在油炸作業的廚房到儲藏室，熱鍋熱油旁有學員通過。另有學員建議「動態活動先拿掉比較安全」、營火晚會煙火「太危險」。</p>
+    <ul>
+      <li>路線規劃納入安全勘查，避開廚務作業區與熱源</li>
+      <li>煙火／動態關卡設安全距離與專責看管人員</li>
+    </ul>
+    <p class="src">「要穿越廚房到儲藏室 當時廚房正在炸豆包 熱鍋熱油我們就直接從旁邊經過 若是有萬一對大家都不太好」</p>
+  </div>
+  <div class="finding warn">
+    <h4>早操是唯一低於 4 分的項目 <span class="badge">3.90 分 · 21 人普通</span></h4>
+    <p>低分主因不是內容，而是「空腹」與體感。33.9% 給普通，比例是所有項目中最高。</p>
+    <ul>
+      <li>早操前提供簡單墊胃（豆漿、饅頭），或將時段調整至早餐後</li>
+      <li>降低動作強度，提供靜態伸展的替代選項</li>
+    </ul>
+    <p class="src">「早操在空腹的狀態做身體太不舒服了很想吐」</p>
+  </div>
+  <div class="finding warn">
+    <h4>名牌設計精美但功能落空 <span class="badge">16 人「都沒有用到」· 6 人「太大」</span></h4>
+    <p>滿意度 4.55 分很高，說明學員喜歡名牌本身；問題出在沒有被設計進活動流程。</p>
+    <ul>
+      <li>將名牌納入活動機制（集章、關卡驗證、分組識別）</li>
+      <li>縮小尺寸；背面印上含時間的完整行程表（已有學員直接提出此建議）</li>
+    </ul>
+    <p class="src">「名牌很實用，行程可以再明確一點，包含時間會更好」</p>
+  </div>
+  <div class="finding warn">
+    <h4>小組破冰不足，影響前段凝聚力 <span class="badge">小組認識 4.27 · 13 項中排第 10</span></h4>
+    <p>有學員反映輔導初期未積極促成組員互動，休息時間「鳥獸散」；另有 2 人建議營火晚會提前到第一晚以加速升溫。</p>
+    <ul>
+      <li>第一天強化破冰設計，定向越野各定點加入小遊戲（目前僅念繞口令）</li>
+      <li>評估將營火晚會移至第一晚</li>
+      <li>輔導行前訓練納入「主動帶動」指引</li>
+    </ul>
+  </div>
+  <div class="finding warn">
+    <h4>內梗過多，外單位學員被排除 <span class="badge">2 筆明確反映</span></h4>
+    <p>定向越野謎題與晚會設計含大量內部梗，對非本單位學員造成理解障礙。</p>
+    <ul><li>謎題與台詞設計設「外單位可解」檢核；晚會舞放慢動作、增加示範</li></ul>
+    <p class="src">「唯一就是部分內梗沒get到😭」「對於外單位的學員不會天華山的地點位置」</p>
+  </div>
+
+  <h3>💡 低成本、可直接執行</h3>
+  <div class="finding">
+    <h4>餐飲微調</h4>
+    <ul>
+      <li>15 人「天氣太熱吃不下」、12 人「份量太多吃不完」→ 夏季菜色減量、增加涼食與湯品</li>
+      <li>呼聲最高的追加品項：<b>冰品／冰淇淋（7 人）</b>、甜點與飲料（6 人）、火鍋（2 人）</li>
+      <li>第一天晚餐與宵夜間隔拉開（2 人反映太近）</li>
+    </ul>
+  </div>
+  <div class="finding">
+    <h4>住宿環境</h4>
+    <ul>
+      <li>噪音是最大干擾（聊天 4 人＋打呼 2 人＋「太吵」1 人）→ 明訂熄燈時間、發放耳塞</li>
+      <li>蟲害個案（蟑螂 2 筆、蚊子 2 筆、「不明生物」1 筆）→ 入住前巡檢與防治</li>
+      <li>硬體零星：R 洞寢室無插座、冷氣漏水、淋浴間門受風拍打、浴室無刮刀／擦腳巾</li>
+      <li>網路訊號不足（3 筆）→ 增設無線基地台</li>
+    </ul>
+  </div>
+  <div class="finding">
+    <h4>把服務隊意願轉成行動</h4>
+    <p>22 人指定活動組、13 人「都想試試看」，另有攝錄影組 4 人、輔導組 3 人。建議營隊結束一週內由各組主動聯繫名單，趁熱度尚在完成邀約。</p>
+  </div>
+</section>
+
+<section id="method">
+  <h2>十二、資料說明與限制</h2>
+  <div class="card">
+    <ul style="margin:0;padding-left:20px;color:var(--text-secondary);font-size:13.5px">
+      <li>資料來源：「115年度天惠社青生活營問卷調查表」Google 表單回覆，共 62 筆有效回覆，填答時間 2026/7/26。</li>
+      <li>量表換算：很滿意 = 5、滿意 = 4、普通 = 3、不滿意 = 2、很不滿意 = 1。平均分即以此加權計算。</li>
+      <li>本報告將「不滿意（2）」與「很不滿意（1）」合併呈現，因兩者各項合計皆不超過 3 筆。</li>
+      <li>複選題百分比以 62 位填答者為分母，各選項可重複，故總和大於 100%。</li>
+      <li><b>資料品質：</b>有 1 筆回覆在餐點複選題勾選了全部 9 個互斥選項（含「以上皆非」），另有 1 筆在多個必填文字欄填寫「這是必填問題」。兩筆均保留於統計中，會使複選題計數略為高估，但不影響量表題結論。</li>
+      <li>未回收問卷之學員意見未納入，樣本可能略偏向願意填答者（回覆內容整體偏正面）。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p style="margin:0 0 10px"><a href="./" style="color:var(--s1)">← 學員回饋原文</a>　·　<a href="teams.html" style="color:var(--s1)">→ 服務隊意願組別</a></p>
+  115年度天惠社青生活營 · 問卷分析報告 · 依 62 份原始回覆製作<br>
+  質性回饋依填答者原文呈現，未經刪修。
+</footer>
+</div>
+
+<script>
+const DATA = {"stats": {"N": 62, "overall": 4.33, "acts": [{"name": "小組認識", "day": "7/24 五", "n": 62, "mean": 4.27, "dist": {"5": 31, "4": 17, "3": 14, "2": 0, "1": 0}, "top2": 77.4, "p5": 50.0, "neg": 0}, {"name": "彩繪活動", "day": "7/24 五", "n": 62, "mean": 4.42, "dist": {"5": 35, "4": 18, "3": 9, "2": 0, "1": 0}, "top2": 85.5, "p5": 56.5, "neg": 0}, {"name": "戒定慧課程", "day": "7/24 五", "n": 62, "mean": 4.31, "dist": {"5": 32, "4": 19, "3": 10, "2": 0, "1": 1}, "top2": 82.3, "p5": 51.6, "neg": 1}, {"name": "定向越野", "day": "7/24 五", "n": 62, "mean": 4.11, "dist": {"5": 27, "4": 18, "3": 15, "2": 1, "1": 1}, "top2": 72.6, "p5": 43.5, "neg": 2}, {"name": "夜間分站", "day": "7/24 五", "n": 62, "mean": 4.42, "dist": {"5": 32, "4": 26, "3": 3, "2": 0, "1": 1}, "top2": 93.5, "p5": 51.6, "neg": 1}, {"name": "早操", "day": "7/25 六", "n": 62, "mean": 3.9, "dist": {"5": 23, "4": 15, "3": 21, "2": 1, "1": 2}, "top2": 61.3, "p5": 37.1, "neg": 3}, {"name": "黑白大廚", "day": "7/25 六", "n": 62, "mean": 4.23, "dist": {"5": 31, "4": 18, "3": 10, "2": 2, "1": 1}, "top2": 79.0, "p5": 50.0, "neg": 3}, {"name": "八正道課程", "day": "7/25 六", "n": 62, "mean": 4.31, "dist": {"5": 31, "4": 19, "3": 12, "2": 0, "1": 0}, "top2": 80.6, "p5": 50.0, "neg": 0}, {"name": "水大地", "day": "7/25 六", "n": 62, "mean": 4.47, "dist": {"5": 35, "4": 21, "3": 6, "2": 0, "1": 0}, "top2": 90.3, "p5": 56.5, "neg": 0}, {"name": "BUFFET晚餐", "day": "7/25 六", "n": 62, "mean": 4.53, "dist": {"5": 37, "4": 21, "3": 4, "2": 0, "1": 0}, "top2": 93.5, "p5": 59.7, "neg": 0}, {"name": "營火晚會", "day": "7/25 六", "n": 62, "mean": 4.42, "dist": {"5": 33, "4": 24, "3": 4, "2": 0, "1": 1}, "top2": 91.9, "p5": 53.2, "neg": 1}, {"name": "星空夜語", "day": "7/25 六", "n": 62, "mean": 4.44, "dist": {"5": 34, "4": 22, "3": 5, "2": 1, "1": 0}, "top2": 90.3, "p5": 54.8, "neg": 1}, {"name": "情感煉金術", "day": "7/26 日", "n": 62, "mean": 4.4, "dist": {"5": 34, "4": 19, "3": 9, "2": 0, "1": 0}, "top2": 85.5, "p5": 54.8, "neg": 0}], "svc": [{"name": "餐點安排", "n": 62, "mean": 4.53, "dist": {"5": 35, "4": 25, "3": 2, "2": 0, "1": 0}, "top2": 96.8, "p5": 56.5, "neg": 0}, {"name": "盥洗室", "n": 62, "mean": 4.47, "dist": {"5": 38, "4": 17, "3": 6, "2": 0, "1": 1}, "top2": 88.7, "p5": 61.3, "neg": 1}, {"name": "寢室", "n": 62, "mean": 4.53, "dist": {"5": 39, "4": 18, "3": 4, "2": 1, "1": 0}, "top2": 91.9, "p5": 62.9, "neg": 1}, {"name": "營隊名牌", "n": 62, "mean": 4.55, "dist": {"5": 39, "4": 18, "3": 5, "2": 0, "1": 0}, "top2": 91.9, "p5": 62.9, "neg": 0}, {"name": "環境佈置", "n": 62, "mean": 4.6, "dist": {"5": 39, "4": 21, "3": 2, "2": 0, "1": 0}, "top2": 96.8, "p5": 62.9, "neg": 0}], "svc_overall": 4.54, "unit": {"孝德": 12, "仁德": 11, "愛德": 19, "忠德": 15, "義德": 5}, "unit_mean": {"孝德": 4.17, "仁德": 4.55, "愛德": 4.26, "忠德": 4.36, "義德": 4.35}, "phone": {"喔~我有聽到了！": 9, "很滿意，講解詳細": 46, "阿……根本沒接到！": 7}, "staff": {"大家像天使一樣！": 58, "還好耶！": 4}, "share": {"我想保留給自己": 34, "我願意，但請主持人代讀": 12, "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）": 16}, "food": {"天氣太熱吃不下": 15, "份量太多吃不完": 12, "無意見／無問題": 4, "實在太好吃了，無從挑剔": 34, "宵夜很棒": 30, "份量太少吃不夠": 2, "太鹹了": 3, "餅乾、零嘴我不甲意": 5, "太淡了": 2}, "food_other": [["孝德", "泡麵泡不開"], ["愛德", "第一天宵夜跟晚餐有點離太近，吃不下"], ["忠德", "可還真的是做冰的，但是搬不上來太重贊助冰淇淋"]], "dorm": {"無意見／無問題": 27, "寢室太冷 / 太熱": 7, "寢室太擁擠": 3, "寢室有人聊天聲量太大，無法入眠": 4, "寢室內蚊子翩翩起舞": 2, "洗澡水溫太冷 / 太熱": 2, "盥洗室太髒亂": 1}, "dorm_other": [["仁德", "盥洗室內有不明生物"], ["仁德", "盥洗室希望可以有屋頂"], ["孝德", "沒有問題"], ["忠德", "希望每次都睡會館❤️❤️❤️"], ["仁德", "完全沒有真的很讚😎"], ["忠德", "寢室有蟑螂、冷氣漏水"], ["義德", "門太透🥲"], ["義德", "室友打呼聲太大"], ["孝德", "風聲過大 距離有點遠"], ["愛德", "房內沒電"], ["孝德", "寢室開著通風回去會有蟑螂"], ["愛德", "第一天晚上R樓淋浴間門被風吹到蹦蹦蹦"], ["忠德", "浴室沒有乾濕分離的可以放刮刀或擦腳抹布"], ["忠德", "R洞寢室沒插座"], ["忠德", "打呼聲太大"], ["愛德", "寢室太吵"], ["孝德", "無網路"], ["忠德", "頂樓裝臺網路機，不然只能連7樓的"], ["愛德", "超棒超棒"]], "tag": {"無意見／無問題": 33, "名牌太大攜帶不便": 6, "名牌都沒有用到": 16}, "tag_other": [["義德", "少用 自己的問題"], ["孝德", "超級棒！很愛～"], ["孝德", "名牌很實用，行程可以再明確一點，包含時間會更好"], ["忠德", "名牌漂亮"], ["孝德", "場佈很有趣"], ["愛德", "很棒很棒"], ["愛德", "動態活動建議先拿掉比較安全"]], "team": {"廚藝組": 2, "都想試試看": 13, "活動組": 22, "未表態／暫無": 11, "攝錄影組": 4, "生活組": 1, "吉他組": 2, "輔導組": 3, "其他": 3, "多組皆可": 1}, "team_other": [["愛德", "抱歉 是愛德活動了…"], ["孝德", "歡迎大家一起來服務隊！"], ["忠德", "東道組（主）"]]}, "comments": [{"id": 1, "unit": "孝德", "suggest": "無 大家都很棒~", "foodwant": "冰淇淋", "dormtxt": "", "tagtxt": "", "msg": "很棒~", "reflect": "", "share": "我想保留給自己", "team": "廚藝組"}, {"id": 2, "unit": "仁德", "suggest": "", "foodwant": "想喝飲料", "dormtxt": "盥洗室內有不明生物", "tagtxt": "", "msg": "謝謝你們", "reflect": "讓我認識更多人", "share": "我想保留給自己", "team": "都想試試看"}, {"id": 3, "unit": "仁德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "", "reflect": "", "share": "我想保留給自己", "team": "活動組"}, {"id": 4, "unit": "仁德", "suggest": "", "foodwant": "", "dormtxt": "盥洗室希望可以有屋頂", "tagtxt": "", "msg": "你們真的太棒了", "reflect": "很棒", "share": "我想保留給自己", "team": "曾經有過"}, {"id": 5, "unit": "愛德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "謝謝各位很照顧我", "reflect": "很好玩水大地讓我印象蠻深的", "share": "我想保留給自己", "team": "沒有"}, {"id": 6, "unit": "仁德", "suggest": "", "foodwant": "提拉米蘇", "dormtxt": "", "tagtxt": "", "msg": "棒", "reflect": "很用心棒棒", "share": "我想保留給自己", "team": "活動組"}, {"id": 7, "unit": "忠德", "suggest": "晚餐跟宵夜時間可以隔長一點", "foodwant": "有甜的飲料，謝謝", "dormtxt": "", "tagtxt": "", "msg": "", "reflect": "", "share": "我想保留給自己", "team": "無"}, {"id": 8, "unit": "孝德", "suggest": "太棒了", "foodwant": "薯餅", "dormtxt": "", "tagtxt": "", "msg": "我的組員真是太棒了", "reflect": "重新回到年輕時的感覺", "share": "我願意，但請主持人代讀", "team": "活動組"}, {"id": 9, "unit": "愛德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "辛苦了", "reflect": "感謝上天有個很好的天氣", "share": "我想保留給自己", "team": "都想試試看"}, {"id": 10, "unit": "愛德", "suggest": "戶外活動太熱", "foodwant": "冰", "dormtxt": "", "tagtxt": "", "msg": "很棒", "reflect": "", "share": "我想保留給自己", "team": "活動組"}, {"id": 11, "unit": "孝德", "suggest": "太有趣", "foodwant": "泰式", "dormtxt": "", "tagtxt": "", "msg": "很棒", "reflect": "很棒", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "活動組"}, {"id": 12, "unit": "義德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "謝謝你們 沒有你們我做不到", "reflect": "變得更積極", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "都想試試看"}, {"id": 13, "unit": "忠德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "謝謝大家 辛苦了", "reflect": "很開心 活動很有趣", "share": "我想保留給自己", "team": "都想試試看"}, {"id": 14, "unit": "仁德", "suggest": "很棒", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "謝謝你們", "reflect": "謝謝活動組 謝謝大家", "share": "我想保留給自己", "team": "活動組"}, {"id": 15, "unit": "愛德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "", "reflect": "", "share": "我想保留給自己", "team": "暫時沒"}, {"id": 16, "unit": "忠德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "謝謝前賢辛苦了", "reflect": "", "share": "我想保留給自己", "team": "都想試試看"}, {"id": 17, "unit": "愛德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "大家辛苦了", "reflect": "得到了如何解決情緒，還有一些誘惑迷茫被解答了，課程很豐富，然後很充實。", "share": "我想保留給自己", "team": "攝錄影組"}, {"id": 18, "unit": "仁德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "謝謝你們 沒有你們活動無法進行", "reflect": "每天都要有這種活動", "share": "我想保留給自己", "team": "攝錄影組"}, {"id": 19, "unit": "仁德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "謝謝大家和自己，我很喜歡～～", "reflect": "很開心可以認識大家～～～", "share": "我想保留給自己", "team": "都想試試看"}, {"id": 20, "unit": "忠德", "suggest": "", "foodwant": "芳草巷的提拉米蘇❤️❤️❤️", "dormtxt": "希望每次都睡會館❤️❤️❤️", "tagtxt": "", "msg": "辛苦了辛苦了", "reflect": "餐都很好吃 活動都很棒 班長也很棒 所有服務人員都很棒 輔導也很棒 很珍惜自己一年一次當學員的機會", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "活動組"}, {"id": 21, "unit": "孝德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "", "reflect": "", "share": "我想保留給自己", "team": "無"}, {"id": 22, "unit": "忠德", "suggest": "Ouo", "foodwant": "番茄炒蛋", "dormtxt": "", "tagtxt": "", "msg": "謝謝你們 加油", "reflect": "好玩Ouo很棒", "share": "我願意，但請主持人代讀", "team": "都想試試看"}, {"id": 23, "unit": "忠德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "無限感恩", "reflect": "北中南輪流", "share": "我願意，但請主持人代讀", "team": "生活組"}, {"id": 24, "unit": "忠德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "", "reflect": "", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "都想試試看"}, {"id": 25, "unit": "仁德", "suggest": "都很棒", "foodwant": "", "dormtxt": "完全沒有真的很讚😎", "tagtxt": "", "msg": "大家都很棒 回家好好休息", "reflect": "希望晚上有個可以聊天的時間", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "活動組"}, {"id": 26, "unit": "忠德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "謝謝你們", "reflect": "得到了很多管理情緒的方法，而且認識了更多人，很感動", "share": "我想保留給自己", "team": "活動組"}, {"id": 27, "unit": "孝德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "", "reflect": "學習到了很多新的知識也認識很多新的朋友", "share": "我想保留給自己", "team": "廚藝組"}, {"id": 28, "unit": "忠德", "suggest": "", "foodwant": "", "dormtxt": "寢室有蟑螂、冷氣漏水", "tagtxt": "", "msg": "謝謝大家", "reflect": "", "share": "我想保留給自己", "team": "吉他組"}, {"id": 29, "unit": "孝德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "辛苦了(*´ω｀*)", "reflect": "", "share": "我想保留給自己", "team": "攝錄影組"}, {"id": 30, "unit": "仁德", "suggest": "", "foodwant": "蔬菜沙拉，希望葉菜類可以有一定的份量", "dormtxt": "", "tagtxt": "", "msg": "謝謝各位的付出，後學收穫豐富", "reflect": "感受到營隊的氣氛", "share": "我想保留給自己", "team": "攝錄影組"}, {"id": 31, "unit": "義德", "suggest": "無 不錯👍", "foodwant": "", "dormtxt": "門太透🥲", "tagtxt": "少用 自己的問題", "msg": "謝謝把營隊佈置得這麼好 也謝謝把我照顧得這麼好 感謝☺️", "reflect": "因為我是天一的有點不太習慣但是 我覺得好玩😀", "share": "我願意，但請主持人代讀", "team": "輔導"}, {"id": 32, "unit": "義德", "suggest": "網路不好", "foodwant": "手搖", "dormtxt": "室友打呼聲太大", "tagtxt": "", "msg": "好棒好棒", "reflect": "隊輔晚上會打呼（金隆）", "share": "我願意，但請主持人代讀", "team": "學員"}, {"id": 33, "unit": "愛德", "suggest": "期待下次活動新穎一些", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "期待下次活動創新", "reflect": "承翰哥金隆哥一級棒", "share": "我願意，但請主持人代讀", "team": "活動組"}, {"id": 34, "unit": "孝德", "suggest": "吃飯休息時間稍微過長", "foodwant": "仙草", "dormtxt": "風聲過大 距離有點遠", "tagtxt": "超級棒！很愛～", "msg": "謝謝如此用心與製作，因為有每個人才創造出這麼棒獨一無二的營隊🫶🏻", "reflect": "溫暖、有愛的營隊，讓後學學習用不同思維角度看待每件事，未來繼續護持道場🙏", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "活動組"}, {"id": 35, "unit": "忠德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "我要徐崧瑀的哀居=⩌⩊⩌=", "reflect": "很好玩✨拿到徐崧瑀的哀居🫴🏻💕", "share": "我願意，但請主持人代讀", "team": "活動組"}, {"id": 36, "unit": "愛德", "suggest": "", "foodwant": "Diy 糖葫蘆", "dormtxt": "房內沒電", "tagtxt": "", "msg": "輔導好累 但很好玩", "reflect": "", "share": "我想保留給自己", "team": "抱歉 是愛德活動了…"}, {"id": 37, "unit": "孝德", "suggest": "", "foodwant": "可以多甜的", "dormtxt": "", "tagtxt": "", "msg": "謝謝", "reflect": "景安哥帶我打羽球", "share": "我願意，但請主持人代讀", "team": "攝錄影組跟活動組"}, {"id": 38, "unit": "愛德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "", "reflect": "", "share": "我想保留給自己", "team": "活動組"}, {"id": 39, "unit": "愛德", "suggest": "", "foodwant": "冰品", "dormtxt": "", "tagtxt": "", "msg": "感謝參與活動的大家 大家都很棒", "reflect": "感謝參與活動的大家，很開心可以來參與活動", "share": "我願意，但請主持人代讀", "team": "輔導組"}, {"id": 40, "unit": "孝德", "suggest": "黑白大廚配方有問題，活動組幾個大人輪流下場指責，類似於「他們沒有按配方做啦」、「是力氣不夠的問題你給男生捏」\n早操在空腹的狀態做身體太不舒服了很想吐", "foodwant": "", "dormtxt": "寢室開著通風回去會有蟑螂", "tagtxt": "名牌很實用，行程可以再明確一點，包含時間會更好", "msg": "熱情可愛的工作人員辛苦了！！", "reflect": "在組內的工作人員都很友善，也有受到很多幫助，黑白大廚的部分讓我情緒很複雜，一邊拿有問題的配方還要被指責", "share": "我願意，但請主持人代讀", "team": "沒想法"}, {"id": 41, "unit": "忠德", "suggest": "活動很精彩，超充實", "foodwant": "冰淇淋", "dormtxt": "", "tagtxt": "名牌漂亮", "msg": "大家都是最棒的", "reflect": "工作人員事前籌備了很久的時間，每個活動都很用心，謝謝參與的大家，下次再見", "share": "我願意，但請主持人代讀", "team": "棒"}, {"id": 42, "unit": "孝德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "感謝有這麼棒的活動", "reflect": "這次活動我感覺很好，從一開始有點不甘願也有點不敢說話，到後面覺得活動很好也玩得很開心也多說了一點話", "share": "我想保留給自己", "team": "🈚️"}, {"id": 43, "unit": "愛德", "suggest": "", "foodwant": "", "dormtxt": "非常好", "tagtxt": "", "msg": "辛苦了", "reflect": "度過很充實的三天", "share": "我想保留給自己", "team": "都想試試看"}, {"id": 44, "unit": "愛德", "suggest": "一開始輔導有點沒有很積極推動小組組員間認識，導致活動結束後的休息時間會鳥獸散，可能會讓一開始小組凝聚力不太夠", "foodwant": "甜點", "dormtxt": "第一天晚上R樓淋浴間門被風吹到蹦蹦蹦", "tagtxt": "", "msg": "謝謝", "reflect": "其實覺得晚會可以辦在第一天晚上，可能會讓組員間感情迅速升溫", "share": "我想保留給自己", "team": "都想試試看"}, {"id": 45, "unit": "忠德", "suggest": "攝影組很厲害", "foodwant": "Buffet 焗烤 餃子", "dormtxt": "浴室沒有乾濕分離的可以放刮刀或擦腳抹布", "tagtxt": "", "msg": "下次見", "reflect": "", "share": "我想保留給自己", "team": "都想試試看"}, {"id": 46, "unit": "義德", "suggest": "星空夜語的相聚太近。聲音太繁雜。沒有達到啟心的作用。有點可惜", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "生命中感謝有大家", "reflect": "感恩", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "都想試試看"}, {"id": 47, "unit": "仁德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "工作人員辛苦了", "reflect": "學習到團隊活動中小，合作的重要，在接觸陌生事物時，要面對的挑戰，令我深刻的是活動的課程跟裝飾的安排很細膩，餐廚的食材更讓人銘記。", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "再想想"}, {"id": 48, "unit": "忠德", "suggest": "水大地可以再好玩一些", "foodwant": "冰淇淋", "dormtxt": "R洞寢室沒插座", "tagtxt": "", "msg": "真的過的很幸福", "reflect": "得到很多對未來的建議", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "活動組"}, {"id": 49, "unit": "孝德", "suggest": "課程很精彩", "foodwant": "臭豆腐湯超好喝（我爸好會煮", "dormtxt": "都很好", "tagtxt": "場佈很有趣", "msg": "明年精進營在天一，一定要來喔！", "reflect": "不管大家有任何情緒，這裡都有人會輕輕接住大家。如果可以，我想和你們一起修道一輩子🫶🏽", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "歡迎大家一起來服務隊！"}, {"id": 50, "unit": "忠德", "suggest": "", "foodwant": "", "dormtxt": "打呼聲太大", "tagtxt": "", "msg": "再見", "reflect": "會館床可以改善一下", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "東道組（主）"}, {"id": 51, "unit": "愛德", "suggest": "太好玩啦！awa", "foodwant": "火鍋", "dormtxt": "", "tagtxt": "", "msg": "你好，謝謝", "reflect": "吃的好、睡的好、玩的好、風景好、心情好。", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "活動組"}, {"id": 52, "unit": "義德", "suggest": "", "foodwant": "都很好", "dormtxt": "太好住了", "tagtxt": "", "msg": "阿里嘎豆", "reflect": "都很好", "share": "我想保留給自己", "team": "輔導組"}, {"id": 53, "unit": "愛德", "suggest": "", "foodwant": "壽司", "dormtxt": "", "tagtxt": "", "msg": "大家都很棒，辛苦了！", "reflect": "整體而言,這次夏令營收穫很多,感謝所有工作人員與前賢的用心規劃與照顧,期待未來活動越辦越精彩。", "share": "我想保留給自己", "team": "活動組"}, {"id": 54, "unit": "愛德", "suggest": "寢室晚上有點吵睡不著 其他都玩得很開心", "foodwant": "臭豆腐多一點", "dormtxt": "寢室太吵", "tagtxt": "", "msg": "超棒", "reflect": "很開心🥳", "share": "我想保留給自己", "team": "活動組"}, {"id": 55, "unit": "孝德", "suggest": "", "foodwant": "披薩", "dormtxt": "無網路", "tagtxt": "", "msg": "讓金隆哥哥繼續帶活動。崧瑀太帥睡不著", "reflect": "得到了新朋友", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "活動組"}, {"id": 56, "unit": "忠德", "suggest": "休息時間長一點", "foodwant": "", "dormtxt": "頂樓裝臺網路機，不然只能連7樓的", "tagtxt": "", "msg": "謝謝你們", "reflect": "", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "沒有想加的"}, {"id": 57, "unit": "愛德", "suggest": "很棒!沒意見!", "foodwant": "冰淇淋之類的", "dormtxt": "", "tagtxt": "", "msg": "很棒", "reflect": "水壺袋", "share": "我想保留給自己", "team": "活動組"}, {"id": 58, "unit": "愛德", "suggest": "後學覺得活動、課程、伙食、攝影、住宿都非常非常棒～也很感謝～\n有幾點想分享一下！\n1.定向越野的網站設計的很厲害！很棒 但是作為第一個大型活動 後學覺得有些小小的可惜 例如對於外單位的學員不會天華山的地點位置、更不會知道謎底和地點的連接性和邏輯性（太多內梗也是其一 左手神龍…？）、還有一個最危險的 是要穿越廚房到儲藏室 當時廚房正在炸豆包 熱鍋熱油我們就直接從旁邊經過 若是有萬一對大家都不太好～ 包含到了定點的任務卻只有念念繞口令 對於一開始讓學員熟悉應該有一些小遊戲更可以熱絡\n2.營火晚會的晚會舞動作很快了 造成前面帶的人帶的很累很喘 學員卻不知道如何跟上（safe點肩…）等等 有點可惜～ 煙火的部分太危險🤣 應該有其他人提過了哈哈 \n整個活動都很精彩很棒～ 只是個人心得 供參", "foodwant": "冰淇淋🍦（還可以吧哈哈哈）", "dormtxt": "超棒超棒", "tagtxt": "很棒很棒", "msg": "你很棒！大家都很棒！一起來學習～尤其是正課真的有學習到很多～", "reflect": "很棒呦！", "share": "我想保留給自己", "team": "活動組"}, {"id": 59, "unit": "愛德", "suggest": "", "foodwant": "火鍋", "dormtxt": "", "tagtxt": "", "msg": "你好，謝謝", "reflect": "吃的好、睡的好、玩的好、風景好、心情好。", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "活動組"}, {"id": 60, "unit": "仁德", "suggest": "無，住宿真的太棒了", "foodwant": "紅燒麵", "dormtxt": "太完美", "tagtxt": "", "msg": "大家都辛苦了", "reflect": "很開心在佛堂認識大家，這幾天收穫很多！", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "吉他組"}, {"id": 61, "unit": "愛德", "suggest": "活動很棒！很好玩～唯一就是部分內梗沒get到😭", "foodwant": "", "dormtxt": "", "tagtxt": "動態活動建議先拿掉比較安全", "msg": "100分！！大家辛苦了，明年再見", "reflect": "愛德哀居👉🏻idolpower_2025\n愛ど力量，傳承世代的希望🔥\n歡迎大家追蹤！我們會給你一個愛德鼓勵👏🏻", "share": "我願意，但請主持人代讀", "team": "都想試試看"}, {"id": 62, "unit": "愛德", "suggest": "", "foodwant": "很讚 麵線很讚", "dormtxt": "超讚", "tagtxt": "", "msg": "大家都辛苦了 我們明年見！", "reflect": "期待明年的營隊", "share": "我想保留給自己", "team": "活動組"}]};
+const S = DATA.stats, C = DATA.comments;
+const tt = document.getElementById('tt');
+function showTT(html, e){ tt.innerHTML = html; tt.style.opacity = 1; moveTT(e); }
+function moveTT(e){
+  const pad = 14, w = tt.offsetWidth, h = tt.offsetHeight;
+  let x = e.clientX + pad, y = e.clientY + pad;
+  if (x + w > innerWidth - 8) x = e.clientX - w - pad;
+  if (y + h > innerHeight - 8) y = e.clientY - h - pad;
+  tt.style.left = x + 'px'; tt.style.top = y + 'px';
+}
+function hideTT(){ tt.style.opacity = 0; }
+function bindTT(el, fn){
+  el.addEventListener('mouseenter', e => showTT(fn(), e));
+  el.addEventListener('mousemove', moveTT);
+  el.addEventListener('mouseleave', hideTT);
+  el.setAttribute('tabindex','0');
+  el.addEventListener('focus', () => { const r = el.getBoundingClientRect();
+    showTT(fn(), {clientX: r.left + r.width/2, clientY: r.bottom}); });
+  el.addEventListener('blur', hideTT);
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- hero ---------- */
+(function(){
+  let tot=0, pos=0, neg=0;
+  S.acts.forEach(a => { for (const k in a.dist){ tot += a.dist[k]; } pos += a.dist['5']+a.dist['4']; neg += a.dist['2']+a.dist['1']; });
+  document.getElementById('heroPos').textContent = (100*pos/tot).toFixed(1) + '%';
+  document.getElementById('heroNeg').textContent = neg;
+  document.getElementById('heroNegPct').textContent = (100*neg/tot).toFixed(1) + '%';
+})();
+
+/* ---------- likert chart ---------- */
+const LK = [
+  {k:'5', label:'很滿意（5）', v:'--lk5', lite:false},
+  {k:'4', label:'滿意（4）',   v:'--lk4', lite:false},
+  {k:'3', label:'普通（3）',   v:'--lk3', lite:false},
+  {k:'neg', label:'不滿意（1–2）', v:'--lkneg', lite:false}
+];
+function likert(host, items, showDay){
+  const rows = items.slice().sort((a,b) => b.mean - a.mean);
+  host.innerHTML = '';
+  rows.forEach(it => {
+    const d = {'5':it.dist['5'], '4':it.dist['4'], '3':it.dist['3'], neg: it.dist['2'] + it.dist['1']};
+    const row = document.createElement('div'); row.className = 'lk-row';
+    const nm = document.createElement('div'); nm.className = 'lk-name';
+    nm.innerHTML = esc(it.name) + (showDay && it.day ? '<span class="day">' + esc(it.day) + '</span>' : '');
+    const bar = document.createElement('div'); bar.className = 'lk-bar';
+    LK.forEach(seg => {
+      const n = d[seg.k]; if (!n) return;
+      const el = document.createElement('div'); el.className = 'lk-seg';
+      el.style.flex = n; el.style.background = 'var(' + seg.v + ')';
+      el.style.color = 'var(--on-' + seg.v.slice(2) + ')';
+      const pct = (100*n/it.n);
+      if (pct >= 9) el.innerHTML = '<span>' + n + '</span>';
+      bindTT(el, () => '<b>' + esc(it.name) + '</b><div class="r"><span>' + esc(seg.label) + '</span><span>' + n + ' 人（' + pct.toFixed(1) + '%）</span></div><div class="r"><span>平均</span><span>' + it.mean.toFixed(2) + '</span></div><div class="r"><span>滿意以上</span><span>' + it.top2.toFixed(1) + '%</span></div>');
+      bar.appendChild(el);
+    });
+    const mn = document.createElement('div'); mn.className = 'lk-mean';
+    mn.innerHTML = '<b>' + it.mean.toFixed(2) + '</b> <i>' + it.top2.toFixed(0) + '%</i>';
+    row.append(nm, mn, bar); host.appendChild(row);
+  });
+}
+function likertTable(host, items, showDay){
+  const rows = items.slice().sort((a,b) => b.mean - a.mean);
+  host.innerHTML = '<table><thead><tr><th>項目</th>' + (showDay ? '<th>日期</th>' : '') +
+    '<th>平均</th><th>很滿意5</th><th>滿意4</th><th>普通3</th><th>不滿意1–2</th><th>滿意以上%</th></tr></thead><tbody>' +
+    rows.map(it => '<tr><td>' + esc(it.name) + '</td>' + (showDay ? '<td>' + esc(it.day) + '</td>' : '') +
+      '<td>' + it.mean.toFixed(2) + '</td><td>' + it.dist['5'] + '</td><td>' + it.dist['4'] + '</td><td>' + it.dist['3'] +
+      '</td><td>' + (it.dist['2']+it.dist['1']) + '</td><td>' + it.top2.toFixed(1) + '</td></tr>').join('') +
+    '</tbody></table>';
+}
+likert(document.getElementById('actsChart'), S.acts, true);
+likertTable(document.getElementById('actsTable'), S.acts, true);
+likert(document.getElementById('svcChart'), S.svc, false);
+likertTable(document.getElementById('svcTable'), S.svc, false);
+
+document.querySelectorAll('.toggle button').forEach(b => b.addEventListener('click', () => {
+  const wrap = document.getElementById(b.dataset.target);
+  wrap.querySelector('.chart').classList.toggle('hidden', b.dataset.view !== 'chart');
+  wrap.querySelector('.tableview').classList.toggle('hidden', b.dataset.view === 'chart');
+  b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const lg = wrap.closest('.card').querySelector('.legend');
+  if (lg) lg.classList.toggle('hidden', b.dataset.view !== 'chart');
+}));
+
+/* ---------- simple bars ---------- */
+function bars(host, entries, opts){
+  opts = opts || {};
+  const max = opts.max != null ? opts.max : Math.max(...entries.map(e => e[1]));
+  const min = opts.min || 0;
+  host.innerHTML = '';
+  entries.forEach(([label, val, note]) => {
+    const row = document.createElement('div'); row.className = 'bar-row';
+    const lb = document.createElement('div'); lb.className = 'bar-label'; lb.textContent = label;
+    const tr = document.createElement('div'); tr.className = 'bar-track';
+    const fl = document.createElement('div'); fl.className = 'bar-fill' + (opts.alt ? ' alt' : '');
+    fl.style.width = Math.max(0.6, 100 * (val - min) / (max - min)) + '%';
+    const vv = document.createElement('div'); vv.className = 'bar-val';
+    vv.textContent = opts.fmt ? opts.fmt(val) : val;
+    bindTT(fl, () => '<b>' + esc(label) + '</b><div class="r"><span>' + esc(opts.unit || '數值') + '</span><span>' +
+      (opts.fmt ? opts.fmt(val) : val) + '</span></div>' + (note ? '<div>' + esc(note) + '</div>' : ''));
+    tr.append(fl, vv); row.append(lb, tr); host.appendChild(row);
+  });
+}
+const pct = n => n + ' 人（' + (100*n/S.N).toFixed(1) + '%）';
+const sortD = o => Object.entries(o).sort((a,b) => b[1] - a[1]);
+
+bars(document.getElementById('unitCount'), sortD(S.unit), {unit:'回覆數', fmt: pct});
+bars(document.getElementById('unitMean'), Object.entries(S.unit_mean).sort((a,b) => b[1]-a[1]),
+     {min:3.5, max:5, unit:'平均分', fmt: v => v.toFixed(2)});
+bars(document.getElementById('phoneBars'), sortD(S.phone), {unit:'人數', fmt: pct});
+bars(document.getElementById('staffBars'), sortD(S.staff), {unit:'人數', fmt: pct});
+bars(document.getElementById('shareBars'),
+     sortD(S.share).map(([k,v]) => [k.replace(/（.*$/,''), v]), {unit:'人數', fmt: pct});
+bars(document.getElementById('foodBars'), sortD(S.food), {unit:'勾選人次', fmt: pct});
+bars(document.getElementById('dormBars'), sortD(S.dorm), {unit:'勾選人次', fmt: pct});
+bars(document.getElementById('tagBars'), sortD(S.tag), {unit:'勾選人次', fmt: pct});
+bars(document.getElementById('teamBars'), sortD(S.team), {unit:'人數', fmt: pct});
+
+/* ---------- text lists ---------- */
+function textList(host, items){
+  host.innerHTML = '<div class="writein" style="margin-top:0;background:transparent;border:0;border-left:0;padding:0">' +
+    '<ul>' + items.map(t => '<li>' + t + '</li>').join('') + '</ul></div>';
+}
+textList(document.getElementById('foodWant'), (function(){
+  const groups = [
+    ['冰品類（7 人）', '冰淇淋 ×5、冰 ×1、冰品 ×1'],
+    ['甜點類（6 人）', '提拉米蘇 ×2、甜點、仙草、DIY 糖葫蘆、薯餅'],
+    ['飲料類（4 人）', '飲料、甜的飲料、手搖'],
+    ['主食類（7 人）', '火鍋 ×2、披薩、壽司、紅燒麵、焗烤、餃子'],
+    ['其他', '泰式、番茄炒蛋、臭豆腐湯、臭豆腐多一點、蔬菜沙拉（希望葉菜有一定份量）']
+  ];
+  return groups.map(g => '<b>' + g[0] + '</b><br>' + g[1]);
+})());
+textList(document.getElementById('dormOther'), (function(){
+  return [
+    '<b>噪音</b><br>室友打呼聲太大 ×2、寢室太吵、第一天晚上 R 樓淋浴間門被風吹到蹦蹦蹦、風聲過大',
+    '<b>蟲害</b><br>寢室有蟑螂、寢室開著通風回去會有蟑螂、盥洗室內有不明生物',
+    '<b>硬體設施</b><br>冷氣漏水、R 洞寢室沒插座、房內沒電、門太透、盥洗室希望可以有屋頂、浴室沒有乾濕分離（可放刮刀或擦腳抹布）',
+    '<b>網路</b><br>無網路、頂樓裝台網路機（不然只能連 7 樓的）、網路不好',
+    '<b>正面回饋</b><br>「希望每次都睡會館❤️❤️❤️」「完全沒有真的很讚😎」「太好住了」「超棒超棒」「太完美」'
+  ];
+})());
+textList(document.getElementById('tagOther'), [
+  '<b>具體建議</b><br>「名牌很實用，行程可以再明確一點，包含時間會更好」<br>「動態活動建議先拿掉比較安全」',
+  '<b>使用習慣</b><br>「少用 自己的問題」— 少數人認為未使用名牌是個人因素，而非設計問題',
+  '<b>正面回饋</b><br>「超級棒！很愛～」「名牌漂亮」「場佈很有趣」「很棒很棒」'
+]);
+
+/* ---------- quotes ---------- */
+const FIELDS = [
+  ['msg', '想說的話'],
+  ['reflect', '活動感想'],
+  ['suggest', '課程／活動建議'],
+  ['dormtxt', '住宿／盥洗'],
+  ['tagtxt', '名牌／場佈'],
+  ['foodwant', '希望增加的餐飲']
+];
+function renderQuotes(){
+  const host = document.getElementById('quoteList');
+  const list = C.filter(c => FIELDS.some(f => c[f[0]]));
+  host.innerHTML = list.map(c => {
+    const body = FIELDS.filter(f => c[f[0]]).map(f =>
+      '<p><span class="qlabel">' + f[1] + '</span>' + esc(c[f[0]]) + '</p>').join('');
+    const willing = c.share.indexOf('願意') === 0;
+    return '<div class="q">' +
+      (willing ? '<div class="meta"><span class="tag">願意公開分享</span></div>' : '') +
+      body + '</div>';
+  }).join('');
+}
+renderQuotes();
+
+/* ---------- theme ---------- */
+const btn = document.getElementById('themebtn');
+btn.addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const isDark = cur === 'dark' || (!cur && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+});
+</script>
+</body>
+</html>

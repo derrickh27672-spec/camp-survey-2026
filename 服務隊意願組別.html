@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>115年度天惠社青生活營 · 服務隊意願組別</title>
+<meta name="description" content="115年度天惠社青生活營學員的服務隊加入意願名單，共 49 人次、7 個組別。">
+<meta property="og:title" content="115年度天惠社青生活營 · 服務隊意願組別">
+<meta property="og:description" content="49 人次登記、47 位學員、7 個組別的完整名單。">
+<style>
+:root{
+  color-scheme: light;
+  --surface-1:#fcfcfb; --plane:#f9f9f7;
+  --text-primary:#0b0b0b; --text-secondary:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --border:rgba(11,11,11,0.10);
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --deep:#184f95;
+  --wi-accent:#eb6834; --wi-ink:#b34718; --wi-wash:rgba(235,104,52,0.07);
+  --mark:#fde68a; --mark-ink:#0b0b0b;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --surface-1:#1a1a19; --plane:#0d0d0d;
+    --text-primary:#ffffff; --text-secondary:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,0.10);
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --deep:#86b6ef;
+    --wi-accent:#d95926; --wi-ink:#eb6834; --wi-wash:rgba(217,89,38,0.12);
+    --mark:#6b5310; --mark-ink:#ffffff;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --surface-1:#1a1a19; --plane:#0d0d0d;
+  --text-primary:#ffffff; --text-secondary:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --border:rgba(255,255,255,0.10);
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --deep:#86b6ef;
+  --wi-accent:#d95926; --wi-ink:#eb6834; --wi-wash:rgba(217,89,38,0.12);
+  --mark:#6b5310; --mark-ink:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plane);color:var(--text-primary);
+  font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 20px 100px}
+
+header.top{margin-bottom:22px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--muted);margin:0 0 6px}
+h1{font-size:clamp(23px,3.2vw,31px);line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+.counts{display:flex;gap:22px;flex-wrap:wrap;margin:18px 0 0}
+.counts div{display:flex;align-items:baseline;gap:7px}
+.counts b{font-size:26px;font-weight:600;color:var(--deep);letter-spacing:-.01em}
+.counts span{font-size:12.5px;color:var(--text-secondary)}
+
+/* overview chart */
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:13px;padding:18px 20px}
+h2{font-size:17px;margin:0 0 4px;letter-spacing:-.005em;display:flex;align-items:center;gap:9px}
+h2::before{content:"";width:3px;height:15px;background:var(--s1);border-radius:2px;flex:none}
+.lead{color:var(--text-secondary);font-size:13.5px;margin:0 0 14px;padding-left:12px}
+section{margin:34px 0 0}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px}
+.bar-label{font-size:13.5px;text-align:right;color:var(--text-primary)}
+.bar-track{display:flex;align-items:center;gap:8px}
+.bar-fill{height:17px;border-radius:4px;background:var(--s1);min-width:2px}
+.bar-val{font-size:12.5px;color:var(--text-secondary);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars:hover .bar-fill{opacity:.42}
+.bar-row:hover .bar-fill{opacity:1}
+
+/* controls */
+.bar{position:sticky;top:0;z-index:20;background:var(--plane);
+  padding:14px 0 12px;margin:26px 0 20px;border-bottom:1px solid var(--grid)}
+.bar-in{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 240px;min-width:0;position:relative}
+.search input{width:100%;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;
+  padding:9px 34px 9px 13px;font:inherit;font-size:14px;color:var(--text-primary)}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{outline:2px solid var(--s1);outline-offset:-1px}
+.search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;
+  color:var(--muted);cursor:pointer;font-size:17px;line-height:1;padding:4px 6px;display:none}
+.search .clr.on{display:block}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.seg button{background:var(--surface-1);border:0;color:var(--text-secondary);font:inherit;font-size:13px;
+  padding:8px 14px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--s1);color:#fff}
+.btn{background:var(--surface-1);border:1px solid var(--border);color:var(--text-secondary);
+  border-radius:10px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.btn:hover{color:var(--text-primary)}
+.hits{font-size:13px;color:var(--muted);margin-left:auto;white-space:nowrap}
+
+/* roster */
+.groups{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.group{background:var(--surface-1);border:1px solid var(--border);border-radius:13px;padding:16px 18px}
+.ghead{display:flex;align-items:baseline;gap:9px;margin:0 0 12px;flex-wrap:wrap;
+  padding-bottom:10px;border-bottom:1px solid var(--grid)}
+.ghead h3{font-size:15.5px;margin:0;letter-spacing:-.005em}
+.ghead .n{font-size:12.5px;color:var(--muted)}
+.names{display:flex;flex-wrap:wrap;gap:7px}
+.name{display:inline-flex;align-items:baseline;gap:5px;background:var(--plane);
+  border:1px solid var(--border);border-radius:8px;padding:4px 10px;font-size:13.5px}
+.name i{font-style:normal;font-size:11px;color:var(--s1)}
+.name.dup{border-color:var(--wi-accent);background:var(--wi-wash)}
+.name.dup i{color:var(--wi-ink)}
+
+/* matrix */
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;font-variant-numeric:normal;font-weight:500}
+th{color:var(--text-secondary);font-weight:500;font-size:12px;white-space:nowrap}
+tbody tr:hover{background:var(--plane)}
+td.zero{color:var(--grid)}
+tfoot td{font-weight:600;border-bottom:0;border-top:1px solid var(--border)}
+
+mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 1px}
+.empty{background:var(--surface-1);border:1px solid var(--border);border-radius:13px;
+  padding:40px 20px;text-align:center;color:var(--muted);font-size:14px}
+.notice{background:var(--wi-wash);border:1px solid var(--border);border-left:3px solid var(--wi-accent);
+  border-radius:11px;padding:14px 17px;margin:16px 0 0;font-size:13.5px;color:var(--text-secondary)}
+.notice b{color:var(--wi-ink)}
+.notice ul{margin:8px 0 0;padding-left:19px}
+.notice li{margin:3px 0}
+footer{margin-top:54px;padding-top:20px;border-top:1px solid var(--grid);font-size:12.5px;color:var(--muted)}
+footer a{color:var(--s1)}
+@media print{.bar{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">115年度天惠社青生活營</p>
+  <h1>服務隊意願組別</h1>
+  <div class="counts">
+    <div><b id="cTotal"></b><span>人次登記</span></div>
+    <div><b id="cUniq"></b><span>位學員</span></div>
+    <div><b id="cTeams"></b><span>個組別</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>各組別人數</h2>
+  <p class="lead">以登記人次計算。「都想試試看」為未指定特定組別者。</p>
+  <div class="card"><div class="bars" id="teamBars"></div></div>
+</section>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="search">
+      <input id="q" type="search" placeholder="搜尋姓名或單位…" autocomplete="off">
+      <button class="clr" id="clr" type="button" aria-label="清除搜尋">×</button>
+    </div>
+    <div class="seg" role="group" aria-label="檢視方式">
+      <button type="button" id="vTeam" aria-pressed="true">依組別</button>
+      <button type="button" id="vUnit" aria-pressed="false">依單位</button>
+      <button type="button" id="vMatrix" aria-pressed="false">交叉表</button>
+    </div>
+    <button class="btn" id="theme" type="button">深／淺色</button>
+    <span class="hits" id="hits"></span>
+  </div>
+</div>
+
+<div id="out"></div>
+<div id="dupNotice"></div>
+
+<footer>
+  115年度天惠社青生活營 · 服務隊意願組別名單<br>
+  <span id="footNote"></span>
+</footer>
+</div>
+
+<script>
+const D = {"teams": [{"team": "活動組", "declared": 23, "members": [{"name": "陳柔蓁", "unit": "忠德"}, {"name": "許晨燁", "unit": "忠德"}, {"name": "陳芃語", "unit": "忠德"}, {"name": "邱義傑", "unit": "忠德"}, {"name": "陳志安", "unit": "孝德"}, {"name": "柯基", "unit": "孝德"}, {"name": "鄭詩鳳", "unit": "孝德"}, {"name": "賴皓昱", "unit": "孝德"}, {"name": "林尚緯", "unit": "孝德"}, {"name": "林媼倩", "unit": "仁德"}, {"name": "林政佑", "unit": "仁德"}, {"name": "江威澄", "unit": "仁德"}, {"name": "李岫澄", "unit": "仁德"}, {"name": "黃苡絜", "unit": "愛德"}, {"name": "陳信傑", "unit": "愛德"}, {"name": "徐仕軒", "unit": "愛德"}, {"name": "何宇恩", "unit": "愛德"}, {"name": "陳怡瑄", "unit": "愛德"}, {"name": "黃苡珊", "unit": "愛德"}, {"name": "黃章睿", "unit": "愛德"}, {"name": "簡新雅", "unit": "愛德"}, {"name": "何宇恩", "unit": "愛德"}, {"name": "劉幃倫", "unit": "愛德"}]}, {"team": "攝錄影組", "declared": 5, "members": [{"name": "許芷瑜", "unit": "孝德"}, {"name": "林尚緯", "unit": "孝德"}, {"name": "陳廷豪", "unit": "仁德"}, {"name": "郭炳宏", "unit": "仁德"}, {"name": "戴瑾嫻", "unit": "愛德"}]}, {"team": "廚藝組", "declared": 2, "members": [{"name": "呂昭慧", "unit": "孝德"}, {"name": "許芷晴", "unit": "孝德"}]}, {"team": "吉他組", "declared": 2, "members": [{"name": "徐念慈", "unit": "忠德"}, {"name": "徐詠蘋", "unit": "仁德"}]}, {"team": "輔導組", "declared": 3, "members": [{"name": "羅芷嫻", "unit": "愛德"}, {"name": "謝泳締", "unit": "義德"}, {"name": "林孝先", "unit": "義德"}]}, {"team": "生活組", "declared": 1, "members": [{"name": "陳翠芳", "unit": "忠德"}]}, {"team": "都想試試看", "declared": 13, "members": [{"name": "王韵筑", "unit": "忠德"}, {"name": "許明豪", "unit": "忠德"}, {"name": "陳冠岑", "unit": "忠德"}, {"name": "李丞峯", "unit": "忠德"}, {"name": "劉彥廷", "unit": "忠德"}, {"name": "蔡姿儀", "unit": "仁德"}, {"name": "鄭語綺", "unit": "仁德"}, {"name": "黃廉育", "unit": "愛德"}, {"name": "何心妤", "unit": "愛德"}, {"name": "詹淇惠", "unit": "愛德"}, {"name": "劉書廷", "unit": "愛德"}, {"name": "林敬棠", "unit": "義德"}, {"name": "張酩詩", "unit": "義德"}]}], "total": 49, "unique": 47, "within": [["活動組", "何宇恩", "愛德", 2]], "cross": [["林尚緯", "孝德", ["攝錄影組", "活動組"]]], "unit_team": {"忠德": {"活動組": 4, "吉他組": 1, "生活組": 1, "都想試試看": 5}, "孝德": {"活動組": 5, "攝錄影組": 2, "廚藝組": 2}, "仁德": {"活動組": 4, "攝錄影組": 2, "吉他組": 1, "都想試試看": 2}, "愛德": {"活動組": 10, "攝錄影組": 1, "輔導組": 1, "都想試試看": 4}, "義德": {"輔導組": 2, "都想試試看": 2}}};
+const TEAM_ORDER = D.teams.map(t => t.team);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let view = 'team', query = '';
+
+/* flat person list */
+const PEOPLE = [];
+D.teams.forEach(t => t.members.forEach(m => PEOPLE.push({name: m.name, unit: m.unit, team: t.team})));
+
+/* duplicate keys for highlighting */
+const dupKeys = new Set();
+D.within.forEach(w => dupKeys.add(w[1] + '|' + w[2]));
+D.cross.forEach(c => dupKeys.add(c[0] + '|' + c[1]));
+
+/* counts */
+document.getElementById('cTotal').textContent = D.total;
+document.getElementById('cUniq').textContent = D.unique;
+document.getElementById('cTeams').textContent = D.teams.length;
+document.getElementById('footNote').textContent =
+  '共 ' + D.total + ' 筆登記、' + D.unique + ' 位不重複學員。單位人數：' +
+  Object.entries(D.unit_team).map(([u, c]) => u + ' ' + Object.values(c).reduce((a, b) => a + b, 0))
+    .join('、') + '。';
+
+/* team bar chart */
+(function(){
+  const host = document.getElementById('teamBars');
+  const rows = D.teams.slice().sort((a, b) => b.members.length - a.members.length);
+  const max = Math.max(...rows.map(t => t.members.length));
+  host.innerHTML = '';
+  rows.forEach(t => {
+    const n = t.members.length;
+    const row = document.createElement('div'); row.className = 'bar-row';
+    const lb = document.createElement('div'); lb.className = 'bar-label'; lb.textContent = t.team;
+    const tr = document.createElement('div'); tr.className = 'bar-track';
+    const fl = document.createElement('div'); fl.className = 'bar-fill';
+    fl.style.width = Math.max(1.2, 100 * n / max) + '%';
+    if (t.team === '都想試試看') fl.style.background = 'var(--s2)';
+    const vv = document.createElement('div'); vv.className = 'bar-val';
+    vv.textContent = n + ' 人（' + (100 * n / D.total).toFixed(1) + '%）';
+    tr.append(fl, vv); row.append(lb, tr); host.appendChild(row);
+  });
+})();
+
+/* highlight helper */
+function hl(t){
+  const safe = esc(t);
+  if (!query) return safe;
+  const re = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  return safe.replace(re, m => '<mark>' + m + '</mark>');
+}
+const match = p => !query ||
+  (p.name + p.unit + p.team).toLowerCase().includes(query.toLowerCase());
+
+function chip(p, showTeam){
+  const dup = dupKeys.has(p.name + '|' + p.unit);
+  return '<span class="name' + (dup ? ' dup' : '') + '">' + hl(p.name) +
+    '<i>' + hl(showTeam ? p.team : p.unit) + '</i></span>';
+}
+
+function render(){
+  const out = document.getElementById('out');
+  const list = PEOPLE.filter(match);
+  document.getElementById('hits').textContent = query ? list.length + ' 筆' : '';
+
+  if (view === 'team'){
+    const groups = D.teams.map(t => ({
+      title: t.team,
+      people: list.filter(p => p.team === t.team)
+    })).filter(g => g.people.length);
+    out.innerHTML = groups.length ? '<div class="groups">' + groups.map(g =>
+      '<div class="group"><div class="ghead"><h3>' + esc(g.title) + '</h3>' +
+      '<span class="n">' + g.people.length + ' 人</span></div>' +
+      '<div class="names">' + g.people.map(p => chip(p, false)).join('') + '</div></div>').join('') + '</div>'
+      : '<div class="empty">找不到符合的名單。</div>';
+  } else if (view === 'unit'){
+    const units = Object.keys(D.unit_team);
+    const groups = units.map(u => ({
+      title: u,
+      people: list.filter(p => p.unit === u)
+    })).filter(g => g.people.length).sort((a, b) => b.people.length - a.people.length);
+    out.innerHTML = groups.length ? '<div class="groups">' + groups.map(g =>
+      '<div class="group"><div class="ghead"><h3>' + esc(g.title) + '</h3>' +
+      '<span class="n">' + g.people.length + ' 人</span></div>' +
+      '<div class="names">' + g.people.map(p => chip(p, true)).join('') + '</div></div>').join('') + '</div>'
+      : '<div class="empty">找不到符合的名單。</div>';
+  } else {
+    const units = Object.keys(D.unit_team);
+    const cell = (u, t) => list.filter(p => p.unit === u && p.team === t).length;
+    const rowTot = u => list.filter(p => p.unit === u).length;
+    const colTot = t => list.filter(p => p.team === t).length;
+    out.innerHTML = '<div class="card"><table><thead><tr><th>單位</th>' +
+      TEAM_ORDER.map(t => '<th>' + esc(t) + '</th>').join('') + '<th>合計</th></tr></thead><tbody>' +
+      units.map(u => '<tr><td>' + esc(u) + '</td>' +
+        TEAM_ORDER.map(t => { const n = cell(u, t);
+          return '<td' + (n ? '' : ' class="zero"') + '>' + (n || '·') + '</td>'; }).join('') +
+        '<td><b>' + rowTot(u) + '</b></td></tr>').join('') +
+      '</tbody><tfoot><tr><td>合計</td>' +
+      TEAM_ORDER.map(t => '<td>' + colTot(t) + '</td>').join('') +
+      '<td>' + list.length + '</td></tr></tfoot></table></div>';
+  }
+}
+
+/* duplicate notice */
+(function(){
+  if (!D.within.length && !D.cross.length) return;
+  const items = [];
+  D.within.forEach(w => items.push('<b>' + esc(w[1]) + '（' + esc(w[2]) + '）</b>在「' +
+    esc(w[0]) + '」出現 ' + w[3] + ' 次'));
+  D.cross.forEach(c => items.push('<b>' + esc(c[0]) + '（' + esc(c[1]) + '）</b>同時出現在「' +
+    c[2].map(esc).join('」與「') + '」'));
+  document.getElementById('dupNotice').innerHTML =
+    '<div class="notice"><b>名單檢查：</b>以下姓名重複出現，登記人次 ' + D.total +
+    ' 與不重複人數 ' + D.unique + ' 的差距來自這裡。上方名單以橘框標示，人數統計未做去重。' +
+    '<ul><li>' + items.join('</li><li>') + '</li></ul></div>';
+})();
+
+/* controls */
+const qi = document.getElementById('q'), clr = document.getElementById('clr');
+qi.addEventListener('input', () => { query = qi.value.trim(); clr.classList.toggle('on', !!query); render(); });
+clr.addEventListener('click', () => { qi.value = ''; query = ''; clr.classList.remove('on'); qi.focus(); render(); });
+
+const btns = {team: 'vTeam', unit: 'vUnit', matrix: 'vMatrix'};
+Object.entries(btns).forEach(([k, id]) => {
+  document.getElementById(id).addEventListener('click', () => {
+    view = k;
+    Object.values(btns).forEach(x =>
+      document.getElementById(x).setAttribute('aria-pressed', String(x === id)));
+    render();
+  });
+});
+
+document.getElementById('theme').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const isDark = cur === 'dark' || (!cur && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+});
+
+render();
+</script>
+</body>
+</html>

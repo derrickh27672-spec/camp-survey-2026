@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>115年度天惠社青生活營 · 學員回饋原文</title>
+<meta name="description" content="115年度天惠社青生活營問卷的文字回饋原文，共 57 位學員、189 則回答。">
+<meta property="og:title" content="115年度天惠社青生活營 · 學員回饋原文">
+<meta property="og:description" content="共 57 位學員留下 189 則文字回饋，依原文完整呈現。">
+<style>
+:root{
+  color-scheme: light;
+  --surface-1:#fcfcfb; --plane:#f9f9f7;
+  --text-primary:#0b0b0b; --text-secondary:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --border:rgba(11,11,11,0.10);
+  --s1:#2a78d6; --deep:#184f95;
+  --wi-accent:#eb6834; --wi-ink:#b34718; --wi-wash:rgba(235,104,52,0.07);
+  --mark:#fde68a; --mark-ink:#0b0b0b;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --surface-1:#1a1a19; --plane:#0d0d0d;
+    --text-primary:#ffffff; --text-secondary:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --border:rgba(255,255,255,0.10);
+    --s1:#3987e5; --deep:#86b6ef;
+    --wi-accent:#d95926; --wi-ink:#eb6834; --wi-wash:rgba(217,89,38,0.12);
+    --mark:#6b5310; --mark-ink:#ffffff;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --surface-1:#1a1a19; --plane:#0d0d0d;
+  --text-primary:#ffffff; --text-secondary:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --border:rgba(255,255,255,0.10);
+  --s1:#3987e5; --deep:#86b6ef;
+  --wi-accent:#d95926; --wi-ink:#eb6834; --wi-wash:rgba(217,89,38,0.12);
+  --mark:#6b5310; --mark-ink:#ffffff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plane);color:var(--text-primary);
+  font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 20px 100px}
+
+header.top{margin-bottom:26px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--muted);margin:0 0 6px}
+h1{font-size:clamp(23px,3.2vw,31px);line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--text-secondary);margin:0;font-size:14.5px}
+.counts{display:flex;gap:22px;flex-wrap:wrap;margin:20px 0 0}
+.counts div{display:flex;align-items:baseline;gap:7px}
+.counts b{font-size:26px;font-weight:600;color:var(--deep);letter-spacing:-.01em}
+.counts span{font-size:12.5px;color:var(--text-secondary)}
+
+/* controls */
+.bar{position:sticky;top:0;z-index:20;background:var(--plane);
+  padding:14px 0 12px;margin:22px 0 20px;border-bottom:1px solid var(--grid)}
+.bar-in{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 260px;min-width:0;position:relative}
+.search input{width:100%;background:var(--surface-1);border:1px solid var(--border);border-radius:10px;
+  padding:9px 34px 9px 13px;font:inherit;font-size:14px;color:var(--text-primary)}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{outline:2px solid var(--s1);outline-offset:-1px}
+.search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;
+  color:var(--muted);cursor:pointer;font-size:17px;line-height:1;padding:4px 6px;display:none}
+.search .clr.on{display:block}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.seg button{background:var(--surface-1);border:0;color:var(--text-secondary);font:inherit;font-size:13px;
+  padding:8px 14px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--s1);color:#fff}
+.btn{background:var(--surface-1);border:1px solid var(--border);color:var(--text-secondary);
+  border-radius:10px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.btn:hover{color:var(--text-primary)}
+.btn[aria-pressed="true"]{background:var(--wi-accent);border-color:var(--wi-accent);color:#fff}
+.hits{font-size:13px;color:var(--muted);margin-left:auto;white-space:nowrap}
+
+/* filter chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.chip{background:var(--surface-1);border:1px solid var(--border);color:var(--text-secondary);
+  border-radius:999px;padding:5px 13px;font:inherit;font-size:12.5px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--s1);border-color:var(--s1);color:#fff}
+
+/* by person */
+.cards{columns:2;column-gap:16px}
+@media(max-width:780px){.cards{columns:1}}
+.card{break-inside:avoid;background:var(--surface-1);border:1px solid var(--border);border-radius:13px;
+  padding:16px 18px;margin:0 0 16px}
+.card .qa + .qa{margin-top:11px;padding-top:11px;border-top:1px solid var(--grid)}
+.qlabel{display:block;font-size:11px;letter-spacing:.02em;color:var(--muted);margin-bottom:3px}
+.qtext{margin:0;white-space:pre-wrap;font-size:14px;line-height:1.72}
+.card .no{font-size:11px;color:var(--muted);margin-bottom:9px}
+
+/* by question */
+.qgroup{margin:0 0 34px}
+.qhead{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.qhead h2{font-size:17px;margin:0;letter-spacing:-.005em}
+.qhead .n{font-size:12.5px;color:var(--muted)}
+.qlist{background:var(--surface-1);border:1px solid var(--border);border-radius:13px;overflow:hidden}
+.qitem{padding:12px 18px;font-size:14px;line-height:1.72;white-space:pre-wrap}
+.qitem + .qitem{border-top:1px solid var(--grid)}
+
+mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 1px}
+.empty{background:var(--surface-1);border:1px solid var(--border);border-radius:13px;
+  padding:40px 20px;text-align:center;color:var(--muted);font-size:14px}
+.notice{background:var(--wi-wash);border:1px solid var(--border);border-left:3px solid var(--wi-accent);
+  border-radius:11px;padding:14px 17px;margin:0 0 22px;font-size:13.5px;color:var(--text-secondary)}
+.notice b{color:var(--wi-ink)}
+footer{margin-top:54px;padding-top:20px;border-top:1px solid var(--grid);font-size:12.5px;color:var(--muted)}
+@media print{
+  .bar,.chips{display:none}
+  body{background:#fff}
+  .cards{columns:2}
+  .card,.qlist{border-color:#ddd}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">115年度天惠社青生活營</p>
+  <h1>學員回饋原文</h1>
+  <div class="counts">
+    <div><b>57</b><span>位學員留下文字</span></div>
+    <div><b>189</b><span>則回答</span></div>
+    <div><b>6</b><span>個開放式題目</span></div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="search">
+      <input id="q" type="search" placeholder="搜尋回饋內容…（例如：課程、寢室、冰淇淋）" autocomplete="off">
+      <button class="clr" id="clr" type="button" aria-label="清除搜尋">×</button>
+    </div>
+    <div class="seg" role="group" aria-label="檢視方式">
+      <button type="button" id="vPerson" aria-pressed="true">依填答者</button>
+      <button type="button" id="vQuestion" aria-pressed="false">依題目</button>
+    </div>
+    <button class="btn" id="theme" type="button">深／淺色</button>
+    <span class="hits" id="hits"></span>
+  </div>
+</div>
+
+<div class="chips" id="chips"></div>
+<div id="out"></div>
+
+<footer>
+  <p style="margin:0 0 10px"><a href="report.html" style="color:var(--s1)">→ 完整問卷分析報告</a>　·　<a href="teams.html" style="color:var(--s1)">→ 服務隊意願組別</a></p>
+  115年度天惠社青生活營 · 學員問卷文字回饋　·　資料來源：Google 表單回覆 62 份，填答日 2026/7/26<br>
+  空白、「無」、「沒有」等無內容回答未列出，故各題則數少於 62。
+</footer>
+</div>
+
+<script>
+const C = [{"id": 1, "unit": "孝德", "suggest": "無 大家都很棒~", "foodwant": "冰淇淋", "dormtxt": "", "tagtxt": "", "msg": "很棒~", "reflect": "", "share": "我想保留給自己", "team": "廚藝組"}, {"id": 2, "unit": "仁德", "suggest": "", "foodwant": "想喝飲料", "dormtxt": "盥洗室內有不明生物", "tagtxt": "", "msg": "謝謝你們", "reflect": "讓我認識更多人", "share": "我想保留給自己", "team": "都想試試看"}, {"id": 3, "unit": "仁德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "", "reflect": "", "share": "我想保留給自己", "team": "活動組"}, {"id": 4, "unit": "仁德", "suggest": "", "foodwant": "", "dormtxt": "盥洗室希望可以有屋頂", "tagtxt": "", "msg": "你們真的太棒了", "reflect": "很棒", "share": "我想保留給自己", "team": "曾經有過"}, {"id": 5, "unit": "愛德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "謝謝各位很照顧我", "reflect": "很好玩水大地讓我印象蠻深的", "share": "我想保留給自己", "team": "沒有"}, {"id": 6, "unit": "仁德", "suggest": "", "foodwant": "提拉米蘇", "dormtxt": "", "tagtxt": "", "msg": "棒", "reflect": "很用心棒棒", "share": "我想保留給自己", "team": "活動組"}, {"id": 7, "unit": "忠德", "suggest": "晚餐跟宵夜時間可以隔長一點", "foodwant": "有甜的飲料，謝謝", "dormtxt": "", "tagtxt": "", "msg": "", "reflect": "", "share": "我想保留給自己", "team": "無"}, {"id": 8, "unit": "孝德", "suggest": "太棒了", "foodwant": "薯餅", "dormtxt": "", "tagtxt": "", "msg": "我的組員真是太棒了", "reflect": "重新回到年輕時的感覺", "share": "我願意，但請主持人代讀", "team": "活動組"}, {"id": 9, "unit": "愛德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "辛苦了", "reflect": "感謝上天有個很好的天氣", "share": "我想保留給自己", "team": "都想試試看"}, {"id": 10, "unit": "愛德", "suggest": "戶外活動太熱", "foodwant": "冰", "dormtxt": "", "tagtxt": "", "msg": "很棒", "reflect": "", "share": "我想保留給自己", "team": "活動組"}, {"id": 11, "unit": "孝德", "suggest": "太有趣", "foodwant": "泰式", "dormtxt": "", "tagtxt": "", "msg": "很棒", "reflect": "很棒", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "活動組"}, {"id": 12, "unit": "義德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "謝謝你們 沒有你們我做不到", "reflect": "變得更積極", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "都想試試看"}, {"id": 13, "unit": "忠德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "謝謝大家 辛苦了", "reflect": "很開心 活動很有趣", "share": "我想保留給自己", "team": "都想試試看"}, {"id": 14, "unit": "仁德", "suggest": "很棒", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "謝謝你們", "reflect": "謝謝活動組 謝謝大家", "share": "我想保留給自己", "team": "活動組"}, {"id": 15, "unit": "愛德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "", "reflect": "", "share": "我想保留給自己", "team": "暫時沒"}, {"id": 16, "unit": "忠德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "謝謝前賢辛苦了", "reflect": "", "share": "我想保留給自己", "team": "都想試試看"}, {"id": 17, "unit": "愛德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "大家辛苦了", "reflect": "得到了如何解決情緒，還有一些誘惑迷茫被解答了，課程很豐富，然後很充實。", "share": "我想保留給自己", "team": "攝錄影組"}, {"id": 18, "unit": "仁德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "謝謝你們 沒有你們活動無法進行", "reflect": "每天都要有這種活動", "share": "我想保留給自己", "team": "攝錄影組"}, {"id": 19, "unit": "仁德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "謝謝大家和自己，我很喜歡～～", "reflect": "很開心可以認識大家～～～", "share": "我想保留給自己", "team": "都想試試看"}, {"id": 20, "unit": "忠德", "suggest": "", "foodwant": "芳草巷的提拉米蘇❤️❤️❤️", "dormtxt": "希望每次都睡會館❤️❤️❤️", "tagtxt": "", "msg": "辛苦了辛苦了", "reflect": "餐都很好吃 活動都很棒 班長也很棒 所有服務人員都很棒 輔導也很棒 很珍惜自己一年一次當學員的機會", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "活動組"}, {"id": 21, "unit": "孝德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "", "reflect": "", "share": "我想保留給自己", "team": "無"}, {"id": 22, "unit": "忠德", "suggest": "Ouo", "foodwant": "番茄炒蛋", "dormtxt": "", "tagtxt": "", "msg": "謝謝你們 加油", "reflect": "好玩Ouo很棒", "share": "我願意，但請主持人代讀", "team": "都想試試看"}, {"id": 23, "unit": "忠德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "無限感恩", "reflect": "北中南輪流", "share": "我願意，但請主持人代讀", "team": "生活組"}, {"id": 24, "unit": "忠德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "", "reflect": "", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "都想試試看"}, {"id": 25, "unit": "仁德", "suggest": "都很棒", "foodwant": "", "dormtxt": "完全沒有真的很讚😎", "tagtxt": "", "msg": "大家都很棒 回家好好休息", "reflect": "希望晚上有個可以聊天的時間", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "活動組"}, {"id": 26, "unit": "忠德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "謝謝你們", "reflect": "得到了很多管理情緒的方法，而且認識了更多人，很感動", "share": "我想保留給自己", "team": "活動組"}, {"id": 27, "unit": "孝德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "", "reflect": "學習到了很多新的知識也認識很多新的朋友", "share": "我想保留給自己", "team": "廚藝組"}, {"id": 28, "unit": "忠德", "suggest": "", "foodwant": "", "dormtxt": "寢室有蟑螂、冷氣漏水", "tagtxt": "", "msg": "謝謝大家", "reflect": "", "share": "我想保留給自己", "team": "吉他組"}, {"id": 29, "unit": "孝德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "辛苦了(*´ω｀*)", "reflect": "", "share": "我想保留給自己", "team": "攝錄影組"}, {"id": 30, "unit": "仁德", "suggest": "", "foodwant": "蔬菜沙拉，希望葉菜類可以有一定的份量", "dormtxt": "", "tagtxt": "", "msg": "謝謝各位的付出，後學收穫豐富", "reflect": "感受到營隊的氣氛", "share": "我想保留給自己", "team": "攝錄影組"}, {"id": 31, "unit": "義德", "suggest": "無 不錯👍", "foodwant": "", "dormtxt": "門太透🥲", "tagtxt": "少用 自己的問題", "msg": "謝謝把營隊佈置得這麼好 也謝謝把我照顧得這麼好 感謝☺️", "reflect": "因為我是天一的有點不太習慣但是 我覺得好玩😀", "share": "我願意，但請主持人代讀", "team": "輔導"}, {"id": 32, "unit": "義德", "suggest": "網路不好", "foodwant": "手搖", "dormtxt": "室友打呼聲太大", "tagtxt": "", "msg": "好棒好棒", "reflect": "隊輔晚上會打呼（金隆）", "share": "我願意，但請主持人代讀", "team": "學員"}, {"id": 33, "unit": "愛德", "suggest": "期待下次活動新穎一些", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "期待下次活動創新", "reflect": "承翰哥金隆哥一級棒", "share": "我願意，但請主持人代讀", "team": "活動組"}, {"id": 34, "unit": "孝德", "suggest": "吃飯休息時間稍微過長", "foodwant": "仙草", "dormtxt": "風聲過大 距離有點遠", "tagtxt": "超級棒！很愛～", "msg": "謝謝如此用心與製作，因為有每個人才創造出這麼棒獨一無二的營隊🫶🏻", "reflect": "溫暖、有愛的營隊，讓後學學習用不同思維角度看待每件事，未來繼續護持道場🙏", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "活動組"}, {"id": 35, "unit": "忠德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "我要徐崧瑀的哀居=⩌⩊⩌=", "reflect": "很好玩✨拿到徐崧瑀的哀居🫴🏻💕", "share": "我願意，但請主持人代讀", "team": "活動組"}, {"id": 36, "unit": "愛德", "suggest": "", "foodwant": "Diy 糖葫蘆", "dormtxt": "房內沒電", "tagtxt": "", "msg": "輔導好累 但很好玩", "reflect": "", "share": "我想保留給自己", "team": "抱歉 是愛德活動了…"}, {"id": 37, "unit": "孝德", "suggest": "", "foodwant": "可以多甜的", "dormtxt": "", "tagtxt": "", "msg": "謝謝", "reflect": "景安哥帶我打羽球", "share": "我願意，但請主持人代讀", "team": "攝錄影組跟活動組"}, {"id": 38, "unit": "愛德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "", "reflect": "", "share": "我想保留給自己", "team": "活動組"}, {"id": 39, "unit": "愛德", "suggest": "", "foodwant": "冰品", "dormtxt": "", "tagtxt": "", "msg": "感謝參與活動的大家 大家都很棒", "reflect": "感謝參與活動的大家，很開心可以來參與活動", "share": "我願意，但請主持人代讀", "team": "輔導組"}, {"id": 40, "unit": "孝德", "suggest": "黑白大廚配方有問題，活動組幾個大人輪流下場指責，類似於「他們沒有按配方做啦」、「是力氣不夠的問題你給男生捏」\n早操在空腹的狀態做身體太不舒服了很想吐", "foodwant": "", "dormtxt": "寢室開著通風回去會有蟑螂", "tagtxt": "名牌很實用，行程可以再明確一點，包含時間會更好", "msg": "熱情可愛的工作人員辛苦了！！", "reflect": "在組內的工作人員都很友善，也有受到很多幫助，黑白大廚的部分讓我情緒很複雜，一邊拿有問題的配方還要被指責", "share": "我願意，但請主持人代讀", "team": "沒想法"}, {"id": 41, "unit": "忠德", "suggest": "活動很精彩，超充實", "foodwant": "冰淇淋", "dormtxt": "", "tagtxt": "名牌漂亮", "msg": "大家都是最棒的", "reflect": "工作人員事前籌備了很久的時間，每個活動都很用心，謝謝參與的大家，下次再見", "share": "我願意，但請主持人代讀", "team": "棒"}, {"id": 42, "unit": "孝德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "感謝有這麼棒的活動", "reflect": "這次活動我感覺很好，從一開始有點不甘願也有點不敢說話，到後面覺得活動很好也玩得很開心也多說了一點話", "share": "我想保留給自己", "team": "🈚️"}, {"id": 43, "unit": "愛德", "suggest": "", "foodwant": "", "dormtxt": "非常好", "tagtxt": "", "msg": "辛苦了", "reflect": "度過很充實的三天", "share": "我想保留給自己", "team": "都想試試看"}, {"id": 44, "unit": "愛德", "suggest": "一開始輔導有點沒有很積極推動小組組員間認識，導致活動結束後的休息時間會鳥獸散，可能會讓一開始小組凝聚力不太夠", "foodwant": "甜點", "dormtxt": "第一天晚上R樓淋浴間門被風吹到蹦蹦蹦", "tagtxt": "", "msg": "謝謝", "reflect": "其實覺得晚會可以辦在第一天晚上，可能會讓組員間感情迅速升溫", "share": "我想保留給自己", "team": "都想試試看"}, {"id": 45, "unit": "忠德", "suggest": "攝影組很厲害", "foodwant": "Buffet 焗烤 餃子", "dormtxt": "浴室沒有乾濕分離的可以放刮刀或擦腳抹布", "tagtxt": "", "msg": "下次見", "reflect": "", "share": "我想保留給自己", "team": "都想試試看"}, {"id": 46, "unit": "義德", "suggest": "星空夜語的相聚太近。聲音太繁雜。沒有達到啟心的作用。有點可惜", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "生命中感謝有大家", "reflect": "感恩", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "都想試試看"}, {"id": 47, "unit": "仁德", "suggest": "", "foodwant": "", "dormtxt": "", "tagtxt": "", "msg": "工作人員辛苦了", "reflect": "學習到團隊活動中小，合作的重要，在接觸陌生事物時，要面對的挑戰，令我深刻的是活動的課程跟裝飾的安排很細膩，餐廚的食材更讓人銘記。", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "再想想"}, {"id": 48, "unit": "忠德", "suggest": "水大地可以再好玩一些", "foodwant": "冰淇淋", "dormtxt": "R洞寢室沒插座", "tagtxt": "", "msg": "真的過的很幸福", "reflect": "得到很多對未來的建議", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "活動組"}, {"id": 49, "unit": "孝德", "suggest": "課程很精彩", "foodwant": "臭豆腐湯超好喝（我爸好會煮", "dormtxt": "都很好", "tagtxt": "場佈很有趣", "msg": "明年精進營在天一，一定要來喔！", "reflect": "不管大家有任何情緒，這裡都有人會輕輕接住大家。如果可以，我想和你們一起修道一輩子🫶🏽", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "歡迎大家一起來服務隊！"}, {"id": 50, "unit": "忠德", "suggest": "", "foodwant": "", "dormtxt": "打呼聲太大", "tagtxt": "", "msg": "再見", "reflect": "會館床可以改善一下", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "東道組（主）"}, {"id": 51, "unit": "愛德", "suggest": "太好玩啦！awa", "foodwant": "火鍋", "dormtxt": "", "tagtxt": "", "msg": "你好，謝謝", "reflect": "吃的好、睡的好、玩的好、風景好、心情好。", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "活動組"}, {"id": 52, "unit": "義德", "suggest": "", "foodwant": "都很好", "dormtxt": "太好住了", "tagtxt": "", "msg": "阿里嘎豆", "reflect": "都很好", "share": "我想保留給自己", "team": "輔導組"}, {"id": 53, "unit": "愛德", "suggest": "", "foodwant": "壽司", "dormtxt": "", "tagtxt": "", "msg": "大家都很棒，辛苦了！", "reflect": "整體而言,這次夏令營收穫很多,感謝所有工作人員與前賢的用心規劃與照顧,期待未來活動越辦越精彩。", "share": "我想保留給自己", "team": "活動組"}, {"id": 54, "unit": "愛德", "suggest": "寢室晚上有點吵睡不著 其他都玩得很開心", "foodwant": "臭豆腐多一點", "dormtxt": "寢室太吵", "tagtxt": "", "msg": "超棒", "reflect": "很開心🥳", "share": "我想保留給自己", "team": "活動組"}, {"id": 55, "unit": "孝德", "suggest": "", "foodwant": "披薩", "dormtxt": "無網路", "tagtxt": "", "msg": "讓金隆哥哥繼續帶活動。崧瑀太帥睡不著", "reflect": "得到了新朋友", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "活動組"}, {"id": 56, "unit": "忠德", "suggest": "休息時間長一點", "foodwant": "", "dormtxt": "頂樓裝臺網路機，不然只能連7樓的", "tagtxt": "", "msg": "謝謝你們", "reflect": "", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "沒有想加的"}, {"id": 57, "unit": "愛德", "suggest": "很棒!沒意見!", "foodwant": "冰淇淋之類的", "dormtxt": "", "tagtxt": "", "msg": "很棒", "reflect": "水壺袋", "share": "我想保留給自己", "team": "活動組"}, {"id": 58, "unit": "愛德", "suggest": "後學覺得活動、課程、伙食、攝影、住宿都非常非常棒～也很感謝～\n有幾點想分享一下！\n1.定向越野的網站設計的很厲害！很棒 但是作為第一個大型活動 後學覺得有些小小的可惜 例如對於外單位的學員不會天華山的地點位置、更不會知道謎底和地點的連接性和邏輯性（太多內梗也是其一 左手神龍…？）、還有一個最危險的 是要穿越廚房到儲藏室 當時廚房正在炸豆包 熱鍋熱油我們就直接從旁邊經過 若是有萬一對大家都不太好～ 包含到了定點的任務卻只有念念繞口令 對於一開始讓學員熟悉應該有一些小遊戲更可以熱絡\n2.營火晚會的晚會舞動作很快了 造成前面帶的人帶的很累很喘 學員卻不知道如何跟上（safe點肩…）等等 有點可惜～ 煙火的部分太危險🤣 應該有其他人提過了哈哈 \n整個活動都很精彩很棒～ 只是個人心得 供參", "foodwant": "冰淇淋🍦（還可以吧哈哈哈）", "dormtxt": "超棒超棒", "tagtxt": "很棒很棒", "msg": "你很棒！大家都很棒！一起來學習～尤其是正課真的有學習到很多～", "reflect": "很棒呦！", "share": "我想保留給自己", "team": "活動組"}, {"id": 59, "unit": "愛德", "suggest": "", "foodwant": "火鍋", "dormtxt": "", "tagtxt": "", "msg": "你好，謝謝", "reflect": "吃的好、睡的好、玩的好、風景好、心情好。", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "活動組"}, {"id": 60, "unit": "仁德", "suggest": "無，住宿真的太棒了", "foodwant": "紅燒麵", "dormtxt": "太完美", "tagtxt": "", "msg": "大家都辛苦了", "reflect": "很開心在佛堂認識大家，這幾天收穫很多！", "share": "我願意，如果抽到我可以上台分享（會有意想不到的小驚喜喔🤩）", "team": "吉他組"}, {"id": 61, "unit": "愛德", "suggest": "活動很棒！很好玩～唯一就是部分內梗沒get到😭", "foodwant": "", "dormtxt": "", "tagtxt": "動態活動建議先拿掉比較安全", "msg": "100分！！大家辛苦了，明年再見", "reflect": "愛德哀居👉🏻idolpower_2025\n愛ど力量，傳承世代的希望🔥\n歡迎大家追蹤！我們會給你一個愛德鼓勵👏🏻", "share": "我願意，但請主持人代讀", "team": "都想試試看"}, {"id": 62, "unit": "愛德", "suggest": "", "foodwant": "很讚 麵線很讚", "dormtxt": "超讚", "tagtxt": "", "msg": "大家都辛苦了 我們明年見！", "reflect": "期待明年的營隊", "share": "我想保留給自己", "team": "活動組"}];
+const FIELDS = [
+  ['msg',      '想對這三天的自己、營隊、講師或工作人員說的話'],
+  ['reflect',  '對本次活動的感想'],
+  ['suggest',  '針對課程／活動的其他建議'],
+  ['dormtxt',  '盥洗室／寢室需要改進的地方'],
+  ['tagtxt',   '名牌內容及環境佈置需要改進的地方'],
+  ['foodwant', '下次希望增加的餐飲']
+];
+const SHORT = {msg:'想說的話', reflect:'活動感想', suggest:'課程／活動建議',
+               dormtxt:'住宿／盥洗', tagtxt:'名牌／場佈', foodwant:'希望增加的餐飲'};
+
+let view = 'person';
+let active = new Set(FIELDS.map(f => f[0]));
+let query = '';
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function highlight(t){
+  const safe = esc(t);
+  if (!query) return safe;
+  const re = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  return safe.replace(re, m => '<mark>' + m + '</mark>');
+}
+const prep = t => highlight(t);
+const match = t => !query || t.toLowerCase().includes(query.toLowerCase());
+
+function render(){
+  const out = document.getElementById('out');
+  const fields = FIELDS.filter(f => active.has(f[0]));
+  let shown = 0;
+
+  if (view === 'person'){
+    const rows = C.map(c => {
+      const qa = fields.filter(f => c[f[0]] && match(c[f[0]]));
+      return {c, qa};
+    }).filter(r => r.qa.length);
+    shown = rows.reduce((n, r) => n + r.qa.length, 0);
+    out.innerHTML = rows.length ? '<div class="cards">' + rows.map(r =>
+      '<div class="card">' + r.qa.map(f =>
+        '<div class="qa"><span class="qlabel">' + esc(SHORT[f[0]]) + '</span>' +
+        '<p class="qtext">' + prep(r.c[f[0]]) + '</p></div>').join('') +
+      '</div>').join('') + '</div>'
+      : '<div class="empty">找不到符合的回饋。</div>';
+    document.getElementById('hits').textContent =
+      rows.length ? rows.length + ' 位學員 · ' + shown + ' 則' : '';
+  } else {
+    const groups = fields.map(f => {
+      const items = C.map(c => c[f[0]]).filter(t => t && match(t));
+      return {f, items};
+    }).filter(g => g.items.length);
+    shown = groups.reduce((n, g) => n + g.items.length, 0);
+    out.innerHTML = groups.length ? groups.map(g =>
+      '<section class="qgroup"><div class="qhead"><h2>' + esc(g.f[1]) + '</h2>' +
+      '<span class="n">' + g.items.length + ' 則</span></div>' +
+      '<div class="qlist">' + g.items.map(t =>
+        '<div class="qitem">' + prep(t) + '</div>').join('') + '</div></section>').join('')
+      : '<div class="empty">找不到符合的回饋。</div>';
+    document.getElementById('hits').textContent = shown ? shown + ' 則' : '';
+  }
+}
+
+/* chips */
+const chips = document.getElementById('chips');
+FIELDS.forEach(f => {
+  const n = C.filter(c => c[f[0]]).length;
+  const b = document.createElement('button');
+  b.className = 'chip'; b.type = 'button';
+  b.textContent = SHORT[f[0]] + '（' + n + '）';
+  b.setAttribute('aria-pressed', 'true');
+  b.addEventListener('click', () => {
+    if (active.has(f[0])) active.delete(f[0]); else active.add(f[0]);
+    if (!active.size) active = new Set(FIELDS.map(x => x[0]));
+    chips.querySelectorAll('.chip').forEach((c, i) =>
+      c.setAttribute('aria-pressed', active.has(FIELDS[i][0])));
+    render();
+  });
+  chips.appendChild(b);
+});
+
+/* search */
+const qi = document.getElementById('q'), clr = document.getElementById('clr');
+qi.addEventListener('input', () => {
+  query = qi.value.trim();
+  clr.classList.toggle('on', !!query);
+  render();
+});
+clr.addEventListener('click', () => { qi.value = ''; query = ''; clr.classList.remove('on'); qi.focus(); render(); });
+
+/* view toggle */
+const vp = document.getElementById('vPerson'), vq = document.getElementById('vQuestion');
+vp.addEventListener('click', () => { view = 'person'; vp.setAttribute('aria-pressed','true'); vq.setAttribute('aria-pressed','false'); render(); });
+vq.addEventListener('click', () => { view = 'question'; vq.setAttribute('aria-pressed','true'); vp.setAttribute('aria-pressed','false'); render(); });
+
+/* theme */
+document.getElementById('theme').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const isDark = cur === 'dark' || (!cur && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+});
+
+render();
+</script>
+</body>
+</html>
