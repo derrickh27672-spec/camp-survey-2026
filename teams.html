@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>115年度天惠社青生活營 · 服務隊意願組別</title>
-<meta name="description" content="115年度天惠社青生活營學員的服務隊加入意願名單，共 49 人次、7 個組別。">
+<meta name="description" content="115年度天惠社青生活營學員的服務隊加入意願名單，共 48 人次、7 個組別。">
 <meta property="og:title" content="115年度天惠社青生活營 · 服務隊意願組別">
-<meta property="og:description" content="49 人次登記、47 位學員、7 個組別的完整名單。">
+<meta property="og:description" content="48 人次登記、47 位學員、7 個組別的完整名單。">
 <style>
 :root{
   color-scheme: light;
@@ -150,12 +150,6 @@ footer a{color:var(--s1)}
   </div>
 </header>
 
-<section>
-  <h2>各組別人數</h2>
-  <p class="lead">以登記人次計算。「都想試試看」為未指定特定組別者。</p>
-  <div class="card"><div class="bars" id="teamBars"></div></div>
-</section>
-
 <div class="bar">
   <div class="bar-in">
     <div class="search">
@@ -173,7 +167,6 @@ footer a{color:var(--s1)}
 </div>
 
 <div id="out"></div>
-<div id="dupNotice"></div>
 
 <footer>
   115年度天惠社青生活營 · 服務隊意願組別名單<br>
@@ -182,7 +175,7 @@ footer a{color:var(--s1)}
 </div>
 
 <script>
-const D = {"teams": [{"team": "活動組", "declared": 23, "members": [{"name": "陳柔蓁", "unit": "忠德"}, {"name": "許晨燁", "unit": "忠德"}, {"name": "陳芃語", "unit": "忠德"}, {"name": "邱義傑", "unit": "忠德"}, {"name": "陳志安", "unit": "孝德"}, {"name": "柯基", "unit": "孝德"}, {"name": "鄭詩鳳", "unit": "孝德"}, {"name": "賴皓昱", "unit": "孝德"}, {"name": "林尚緯", "unit": "孝德"}, {"name": "林媼倩", "unit": "仁德"}, {"name": "林政佑", "unit": "仁德"}, {"name": "江威澄", "unit": "仁德"}, {"name": "李岫澄", "unit": "仁德"}, {"name": "黃苡絜", "unit": "愛德"}, {"name": "陳信傑", "unit": "愛德"}, {"name": "徐仕軒", "unit": "愛德"}, {"name": "何宇恩", "unit": "愛德"}, {"name": "陳怡瑄", "unit": "愛德"}, {"name": "黃苡珊", "unit": "愛德"}, {"name": "黃章睿", "unit": "愛德"}, {"name": "簡新雅", "unit": "愛德"}, {"name": "何宇恩", "unit": "愛德"}, {"name": "劉幃倫", "unit": "愛德"}]}, {"team": "攝錄影組", "declared": 5, "members": [{"name": "許芷瑜", "unit": "孝德"}, {"name": "林尚緯", "unit": "孝德"}, {"name": "陳廷豪", "unit": "仁德"}, {"name": "郭炳宏", "unit": "仁德"}, {"name": "戴瑾嫻", "unit": "愛德"}]}, {"team": "廚藝組", "declared": 2, "members": [{"name": "呂昭慧", "unit": "孝德"}, {"name": "許芷晴", "unit": "孝德"}]}, {"team": "吉他組", "declared": 2, "members": [{"name": "徐念慈", "unit": "忠德"}, {"name": "徐詠蘋", "unit": "仁德"}]}, {"team": "輔導組", "declared": 3, "members": [{"name": "羅芷嫻", "unit": "愛德"}, {"name": "謝泳締", "unit": "義德"}, {"name": "林孝先", "unit": "義德"}]}, {"team": "生活組", "declared": 1, "members": [{"name": "陳翠芳", "unit": "忠德"}]}, {"team": "都想試試看", "declared": 13, "members": [{"name": "王韵筑", "unit": "忠德"}, {"name": "許明豪", "unit": "忠德"}, {"name": "陳冠岑", "unit": "忠德"}, {"name": "李丞峯", "unit": "忠德"}, {"name": "劉彥廷", "unit": "忠德"}, {"name": "蔡姿儀", "unit": "仁德"}, {"name": "鄭語綺", "unit": "仁德"}, {"name": "黃廉育", "unit": "愛德"}, {"name": "何心妤", "unit": "愛德"}, {"name": "詹淇惠", "unit": "愛德"}, {"name": "劉書廷", "unit": "愛德"}, {"name": "林敬棠", "unit": "義德"}, {"name": "張酩詩", "unit": "義德"}]}], "total": 49, "unique": 47, "within": [["活動組", "何宇恩", "愛德", 2]], "cross": [["林尚緯", "孝德", ["攝錄影組", "活動組"]]], "unit_team": {"忠德": {"活動組": 4, "吉他組": 1, "生活組": 1, "都想試試看": 5}, "孝德": {"活動組": 5, "攝錄影組": 2, "廚藝組": 2}, "仁德": {"活動組": 4, "攝錄影組": 2, "吉他組": 1, "都想試試看": 2}, "愛德": {"活動組": 10, "攝錄影組": 1, "輔導組": 1, "都想試試看": 4}, "義德": {"輔導組": 2, "都想試試看": 2}}};
+const D = {"teams": [{"team": "活動組", "declared": 22, "members": [{"name": "陳柔蓁", "unit": "忠德"}, {"name": "許晨燁", "unit": "忠德"}, {"name": "陳芃語", "unit": "忠德"}, {"name": "邱義傑", "unit": "忠德"}, {"name": "陳志安", "unit": "孝德"}, {"name": "柯基", "unit": "孝德"}, {"name": "鄭詩鳳", "unit": "孝德"}, {"name": "賴皓昱", "unit": "孝德"}, {"name": "林尚緯", "unit": "孝德"}, {"name": "林媼倩", "unit": "仁德"}, {"name": "林政佑", "unit": "仁德"}, {"name": "江威澄", "unit": "仁德"}, {"name": "李岫澄", "unit": "仁德"}, {"name": "黃苡絜", "unit": "愛德"}, {"name": "陳信傑", "unit": "愛德"}, {"name": "徐仕軒", "unit": "愛德"}, {"name": "何宇恩", "unit": "愛德"}, {"name": "陳怡瑄", "unit": "愛德"}, {"name": "黃苡珊", "unit": "愛德"}, {"name": "黃章睿", "unit": "愛德"}, {"name": "簡新雅", "unit": "愛德"}, {"name": "劉幃倫", "unit": "愛德"}]}, {"team": "攝錄影組", "declared": 5, "members": [{"name": "許芷瑜", "unit": "孝德"}, {"name": "林尚緯", "unit": "孝德"}, {"name": "陳廷豪", "unit": "仁德"}, {"name": "郭炳宏", "unit": "仁德"}, {"name": "戴瑾嫻", "unit": "愛德"}]}, {"team": "廚藝組", "declared": 2, "members": [{"name": "呂昭慧", "unit": "孝德"}, {"name": "許芷晴", "unit": "孝德"}]}, {"team": "吉他組", "declared": 2, "members": [{"name": "徐念慈", "unit": "忠德"}, {"name": "徐詠蘋", "unit": "仁德"}]}, {"team": "輔導組", "declared": 3, "members": [{"name": "羅芷嫻", "unit": "愛德"}, {"name": "謝泳締", "unit": "義德"}, {"name": "林孝先", "unit": "義德"}]}, {"team": "生活組", "declared": 1, "members": [{"name": "陳翠芳", "unit": "忠德"}]}, {"team": "都想試試看", "declared": 13, "members": [{"name": "王韵筑", "unit": "忠德"}, {"name": "許明豪", "unit": "忠德"}, {"name": "陳冠岑", "unit": "忠德"}, {"name": "李丞峯", "unit": "忠德"}, {"name": "劉彥廷", "unit": "忠德"}, {"name": "蔡姿儀", "unit": "仁德"}, {"name": "鄭語綺", "unit": "仁德"}, {"name": "黃廉育", "unit": "愛德"}, {"name": "何心妤", "unit": "愛德"}, {"name": "詹淇惠", "unit": "愛德"}, {"name": "劉書廷", "unit": "愛德"}, {"name": "林敬棠", "unit": "義德"}, {"name": "張酩詩", "unit": "義德"}]}], "total": 48, "unique": 47, "within": [], "cross": [], "unit_team": {"忠德": {"活動組": 4, "吉他組": 1, "生活組": 1, "都想試試看": 5}, "孝德": {"活動組": 5, "攝錄影組": 2, "廚藝組": 2}, "仁德": {"活動組": 4, "攝錄影組": 2, "吉他組": 1, "都想試試看": 2}, "愛德": {"活動組": 9, "攝錄影組": 1, "輔導組": 1, "都想試試看": 4}, "義德": {"輔導組": 2, "都想試試看": 2}}};
 const TEAM_ORDER = D.teams.map(t => t.team);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let view = 'team', query = '';
@@ -204,26 +197,6 @@ document.getElementById('footNote').textContent =
   '共 ' + D.total + ' 筆登記、' + D.unique + ' 位不重複學員。單位人數：' +
   Object.entries(D.unit_team).map(([u, c]) => u + ' ' + Object.values(c).reduce((a, b) => a + b, 0))
     .join('、') + '。';
-
-/* team bar chart */
-(function(){
-  const host = document.getElementById('teamBars');
-  const rows = D.teams.slice().sort((a, b) => b.members.length - a.members.length);
-  const max = Math.max(...rows.map(t => t.members.length));
-  host.innerHTML = '';
-  rows.forEach(t => {
-    const n = t.members.length;
-    const row = document.createElement('div'); row.className = 'bar-row';
-    const lb = document.createElement('div'); lb.className = 'bar-label'; lb.textContent = t.team;
-    const tr = document.createElement('div'); tr.className = 'bar-track';
-    const fl = document.createElement('div'); fl.className = 'bar-fill';
-    fl.style.width = Math.max(1.2, 100 * n / max) + '%';
-    if (t.team === '都想試試看') fl.style.background = 'var(--s2)';
-    const vv = document.createElement('div'); vv.className = 'bar-val';
-    vv.textContent = n + ' 人（' + (100 * n / D.total).toFixed(1) + '%）';
-    tr.append(fl, vv); row.append(lb, tr); host.appendChild(row);
-  });
-})();
 
 /* highlight helper */
 function hl(t){
@@ -283,20 +256,6 @@ function render(){
       '<td>' + list.length + '</td></tr></tfoot></table></div>';
   }
 }
-
-/* duplicate notice */
-(function(){
-  if (!D.within.length && !D.cross.length) return;
-  const items = [];
-  D.within.forEach(w => items.push('<b>' + esc(w[1]) + '（' + esc(w[2]) + '）</b>在「' +
-    esc(w[0]) + '」出現 ' + w[3] + ' 次'));
-  D.cross.forEach(c => items.push('<b>' + esc(c[0]) + '（' + esc(c[1]) + '）</b>同時出現在「' +
-    c[2].map(esc).join('」與「') + '」'));
-  document.getElementById('dupNotice').innerHTML =
-    '<div class="notice"><b>名單檢查：</b>以下姓名重複出現，登記人次 ' + D.total +
-    ' 與不重複人數 ' + D.unique + ' 的差距來自這裡。上方名單以橘框標示，人數統計未做去重。' +
-    '<ul><li>' + items.join('</li><li>') + '</li></ul></div>';
-})();
 
 /* controls */
 const qi = document.getElementById('q'), clr = document.getElementById('clr');
