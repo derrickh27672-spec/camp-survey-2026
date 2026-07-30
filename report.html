@@ -183,8 +183,8 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--grid);font-si
 
 
 <nav class="topnav" aria-label="頁面導覽">
-  <a href="./">學員回饋原文</a>
   <a href="report.html" aria-current="page">完整問卷分析報告</a>
+  <a href="./">學員回饋原文</a>
   <a href="teams.html">服務隊意願組別</a>
 </nav>
 <header class="top">
@@ -197,25 +197,24 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--grid);font-si
 </header>
 
 <section id="overview">
-  <h2>一、整體結論</h2>
-  <p class="lead">本次營隊整體評價高。13 項活動平均 4.33 分（滿分 5），服務與環境類 5 項平均 4.54 分。13 項活動中僅「早操」一項低於 4.0 分，其餘 12 項全數在 4.1 以上。</p>
+  <h2>一、整體數據</h2>
   <div class="grid kpis">
     <div class="card kpi hero">
       <div>
         <div class="big" id="heroVal">4.33<small> / 5</small></div>
       </div>
-      <p>13 項活動的整體平均滿意度。806 筆活動評分中，<b id="heroPos"></b> 給出「滿意」或「很滿意」，負評（1–2 分）僅 <b id="heroNeg"></b> 筆，占 <b id="heroNegPct"></b>。</p>
+      <p>13 項活動 · 806 筆評分<br>滿意以上 <b id="heroPos"></b>（<b id="heroPosN"></b> 筆）　·　普通 <b id="heroMid"></b>（<b id="heroMidN"></b> 筆）　·　不滿意 <b id="heroNegPct"></b>（<b id="heroNeg"></b> 筆）</p>
     </div>
     <div class="card kpi"><p class="label">有效回覆</p><p class="val">62<small> 份</small></p><p class="note">愛德 19、忠德 15、孝德 12、仁德 11、義德 5</p></div>
-    <div class="card kpi"><p class="label">服務與環境平均</p><p class="val">4.54<small> / 5</small></p><p class="note">餐點、住宿、盥洗、名牌、場佈 5 項</p></div>
-    <div class="card kpi"><p class="label">工作人員服務態度</p><p class="val">93.5<small>%</small></p><p class="note">58/62 選「大家像天使一樣！」</p></div>
-    <div class="card kpi"><p class="label">行前電話通知</p><p class="val">11.3<small>%</small></p><p class="note">7 人回報「根本沒接到」— 全報告最明顯的流程缺口</p></div>
+    <div class="card kpi"><p class="label">服務與環境平均</p><p class="val">4.54<small> / 5</small></p><p class="note">餐點、住宿、盥洗、名牌、場佈</p></div>
+    <div class="card kpi"><p class="label">工作人員服務態度</p><p class="val">93.5<small>%</small></p><p class="note">58 人「大家像天使一樣！」、4 人「還好耶！」</p></div>
+    <div class="card kpi"><p class="label">行前電話通知</p><p class="val">11.3<small>%</small></p><p class="note">46 人很滿意、9 人有聽到、7 人未接到</p></div>
   </div>
 </section>
 
 <section id="acts">
   <h2>二、活動評價（13 項）</h2>
-  <p class="lead">依平均分由高至低排序。長條由左至右為 很滿意(5) → 滿意(4) → 普通(3) → 不滿意(1–2 分合併)，段內數字為人數。</p>
+  <p class="lead">N = 62　·　段內數字為人數</p>
   <div class="toggle" role="group" aria-label="檢視方式">
     <button type="button" data-view="chart" data-target="actsView" aria-pressed="true">圖表</button>
     <button type="button" data-view="table" data-target="actsView" aria-pressed="false">表格</button>
@@ -233,7 +232,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--grid);font-si
 
 <section id="svc">
   <h2>三、服務與環境評價</h2>
-  <p class="lead">餐點、住宿、盥洗、名牌、場佈五項全數高於活動平均，是本次營隊最穩定的強項。</p>
+  <p class="lead">N = 62　·　段內數字為人數</p>
   <div class="toggle" role="group" aria-label="檢視方式">
     <button type="button" data-view="chart" data-target="svcView" aria-pressed="true">圖表</button>
     <button type="button" data-view="table" data-target="svcView" aria-pressed="false">表格</button>
@@ -251,7 +250,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--grid);font-si
 
 <section id="ops">
   <h2>四、行政與服務流程</h2>
-  <p class="lead">服務態度獲得壓倒性肯定，但行前電話通知的觸達率是明確缺口。</p>
+  <p class="lead">N = 62</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
     <div class="card"><h3 style="margin-top:0">行前電話通知</h3><div class="bars" id="phoneBars"></div></div>
     <div class="card"><h3 style="margin-top:0">工作人員服務態度</h3><div class="bars" id="staffBars"></div></div>
@@ -260,7 +259,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--grid);font-si
 
 <section id="food">
   <h2>五、餐飲回饋</h2>
-  <p class="lead">餐點滿意度 4.53 分、96.8% 滿意以上，是本次最高分項目之一。改進意見集中在「份量」與「天氣熱吃不下」，而非口味本身。</p>
+  <p class="lead">餐點安排 4.53 分（很滿意 35 · 滿意 25 · 普通 2）　·　以下為複選題，N = 62</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
     <div class="card"><h3 style="margin-top:0">餐點感受（複選，62 人）</h3><div class="bars" id="foodBars"></div>
       <div class="writein">
@@ -268,9 +267,8 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--grid);font-si
         <ul>
           <li>泡麵泡不開</li>
           <li>第一天宵夜跟晚餐有點離太近，吃不下</li>
-          <li>「可還真的是做冰的，但是搬不上來太重」— 建議贊助冰淇淋</li>
+          <li>可還真的是做冰的，但是搬不上來太重贊助冰淇淋</li>
         </ul>
-        <p class="why">這 3 筆都是選項沒涵蓋的具體操作問題：熱水溫度、供餐間隔、冷鏈搬運，皆可直接列入下次的檢核項目。</p>
       </div></div>
     <div class="card"><h3 style="margin-top:0">下次希望增加的餐飲</h3><div id="foodWant"></div></div>
   </div>
@@ -278,7 +276,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--grid);font-si
 
 <section id="stay">
   <h2>六、住宿與盥洗</h2>
-  <p class="lead">寢室 4.53 分、盥洗室 4.47 分，27 人明確表示沒有問題。可改進項目多為零星個案，但「噪音」與「蟲害」各有多人提及。</p>
+  <p class="lead">寢室 4.53 分　·　盥洗室 4.47 分　·　以下為複選題，N = 62</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
     <div class="card"><h3 style="margin-top:0">住宿／盥洗待改進（複選）</h3><div class="bars" id="dormBars"></div></div>
     <div class="card" style="border-left:3px solid var(--wi-accent)">
@@ -289,7 +287,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--grid);font-si
 
 <section id="tag">
   <h2>七、名牌與場佈</h2>
-  <p class="lead">兩項滿意度都很高（4.55 / 4.60），但 16 人反映「名牌都沒有用到」、6 人反映「太大攜帶不便」— 是典型的「做得好但沒被用到」問題。</p>
+  <p class="lead">營隊名牌 4.55 分　·　環境佈置 4.60 分　·　以下為複選題，N = 62</p>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
     <div class="card"><h3 style="margin-top:0">名牌／場佈待改進（複選）</h3><div class="bars" id="tagBars"></div></div>
     <div class="card" style="border-left:3px solid var(--wi-accent)">
@@ -332,7 +330,11 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 (function(){
   let tot=0, pos=0, neg=0;
   S.acts.forEach(a => { for (const k in a.dist){ tot += a.dist[k]; } pos += a.dist['5']+a.dist['4']; neg += a.dist['2']+a.dist['1']; });
+  const mid = tot - pos - neg;
   document.getElementById('heroPos').textContent = (100*pos/tot).toFixed(1) + '%';
+  document.getElementById('heroPosN').textContent = pos;
+  document.getElementById('heroMid').textContent = (100*mid/tot).toFixed(1) + '%';
+  document.getElementById('heroMidN').textContent = mid;
   document.getElementById('heroNeg').textContent = neg;
   document.getElementById('heroNegPct').textContent = (100*neg/tot).toFixed(1) + '%';
 })();
@@ -445,7 +447,7 @@ textList(document.getElementById('dormOther'), (function(){
 })());
 textList(document.getElementById('tagOther'), [
   '<b>具體建議</b><br>「名牌很實用，行程可以再明確一點，包含時間會更好」<br>「動態活動建議先拿掉比較安全」',
-  '<b>使用習慣</b><br>「少用 自己的問題」— 少數人認為未使用名牌是個人因素，而非設計問題',
+  '<b>使用習慣</b><br>「少用 自己的問題」',
   '<b>正面回饋</b><br>「超級棒！很愛～」「名牌漂亮」「場佈很有趣」「很棒很棒」'
 ]);
 
